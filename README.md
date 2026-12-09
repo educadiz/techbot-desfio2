@@ -5,7 +5,7 @@
 # O que precisamos fazer:
 ## Aplicar 3 padrões de projeto em Typescript;
 * Strategy -  Eduardo [ ] 
-* Observer - Felipe [ ]
+* Observer - Felipe [x] (ver [padroes/observer](padroes/observer/README.md))
 * Adapter - Alysson [ ]
 
 ## Gerar uma comparação do projeto inicial bruto com o resultado da refatoração e implementação dos padrões com imagem ilustrativa comparando os dois;
