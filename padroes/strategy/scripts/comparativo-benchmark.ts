@@ -13,8 +13,9 @@ import type { RehResponse } from "../src/domain/schema.js";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const python = process.env.PYTHON_REFERENCE;
 const baseline = process.env.TECHBOT_BASELINE;
-if (!python || !baseline) {
-  throw new Error("Defina PYTHON_REFERENCE (executável Python) e TECHBOT_BASELINE (clone complementar). Veja o README.");
+const improvement = process.env.TECHBOT_IMPROVEMENT;
+if (!python || !baseline || !improvement) {
+  throw new Error("Defina PYTHON_REFERENCE, TECHBOT_BASELINE e TECHBOT_IMPROVEMENT. Veja o README.");
 }
 
 const scenarios = [
@@ -28,6 +29,11 @@ const scenarios = [
   { name: "Meteorologia", query: "meteorologia na TMA SBSP" },
   { name: "Heliponto SI6X", query: "dados do heliponto SI6X" },
   { name: "Helipontos Ipojuca", query: "quais helipontos existem em Ipojuca?" },
+];
+const conversations = [
+  { name: "Escalada de dúvidas", queries: ["me fala da rota", "me fala da rota", "me fala da rota"] },
+  { name: "Contexto TMA", queries: ["Visual Norte SBSP altitude padrão", "meteorologia na TMA", "oi tudo bem?"] },
+  { name: "Frequência repetida", queries: ["qual frequencia da torre de controle da terminal sbsp", "qual frequencia da torre de controle da terminal sbsp"] },
 ];
 
 type State = { consecutiveFallbacks: number; handoffActive: boolean; lastTma: string | null };
@@ -47,25 +53,60 @@ function summary(values: number[]) {
   };
 }
 
+function validateClone(repo: string, commit: string, directories: string[]) {
+  const actual = execFileSync("git", ["-C", repo, "rev-parse", "HEAD"], { encoding: "utf8" }).trim();
+  if (actual !== commit) throw new Error(`Commit esperado: ${commit}; encontrado: ${actual}`);
+  const changes = execFileSync("git", ["-C", repo, "status", "--porcelain", "--untracked-files=all", "--",
+    ...directories], { encoding: "utf8" }).trim();
+  if (changes) throw new Error(`Clone contém alterações nas pastas utilizadas:\n${changes}`);
+}
+
+function copyTracked(repo: string, destination: string, directories: string[], stripPrefix = "") {
+  const files = execFileSync("git", ["-C", repo, "ls-files", "-z", "--", ...directories], { encoding: "utf8" })
+    .split("\0").filter(Boolean);
+  if (!files.length) throw new Error(`Nenhum arquivo rastreado encontrado em ${repo}`);
+  for (const file of files) {
+    if (!file.startsWith(stripPrefix)) throw new Error(`Arquivo inesperado: ${file}`);
+    const target = path.join(destination, file.slice(stripPrefix.length));
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.copyFileSync(path.join(repo, file), target);
+  }
+}
+
 async function main() {
-  const expectedCommit = "414f802ce42cf1961f8dcef70d37f32abb44b7b6";
-  const commit = execFileSync("git", ["-C", baseline!, "rev-parse", "HEAD"], { encoding: "utf8" }).trim();
-  if (commit !== expectedCommit) throw new Error(`Commit auxiliar esperado: ${expectedCommit}; encontrado: ${commit}`);
+  const baseCommit = "414f802ce42cf1961f8dcef70d37f32abb44b7b6";
+  const improvementCommit = "2d2ca7bad13f695ed9f0696d6a9ad047bdf99c2d";
+  const baseDirectories = ["engine", "rag", "schemas", "prompts", "data"];
+  validateClone(baseline!, baseCommit, baseDirectories);
+  validateClone(improvement!, improvementCommit, ["entrega/engine"]);
   const files = ["aerodromos.json", "aerodromos_operacionais.md", "corredores.json",
     "helipontos_pernambuco_aerocopilot.json", "instalacoes_recife.json", "regulamentacao_reh.md"];
   for (const file of files) {
     const read = (base: string) => fs.readFileSync(path.join(base, "data", "reh", file), "utf8").replace(/\r\n/g, "\n");
     if (read(root) !== read(baseline!)) throw new Error(`Dados divergentes no projeto complementar: ${file}`);
   }
-  const proc = spawnSync(python!, [path.join(root, "scripts", "referencia_python.py")], {
-    input: JSON.stringify(scenarios),
-    encoding: "utf8",
-    env: { ...process.env, PYTHONIOENCODING: "utf-8", TECHBOT_BASELINE: baseline! },
-    maxBuffer: 8 * 1024 * 1024,
-  });
-  if (proc.error) throw proc.error;
-  if (proc.status !== 0) throw new Error(`Referência Python falhou:\n${proc.stderr}`);
-  const reference = JSON.parse(proc.stdout) as { python: string; results: ReferenceResult[] };
+  const integrated = fs.mkdtempSync(path.join(os.tmpdir(), "techbot-referencia-"));
+  let pythonOutput: string;
+  try {
+    copyTracked(baseline!, integrated, baseDirectories);
+    copyTracked(improvement!, integrated, ["entrega/engine"], "entrega/");
+    const proc = spawnSync(python!, [path.join(root, "scripts", "referencia_python.py")], {
+      input: JSON.stringify({ scenarios, conversations }),
+      encoding: "utf8",
+      env: { ...process.env, PYTHONIOENCODING: "utf-8", PYTHONDONTWRITEBYTECODE: "1", TECHBOT_BASELINE: integrated },
+      maxBuffer: 8 * 1024 * 1024,
+    });
+    if (proc.error) throw proc.error;
+    if (proc.status !== 0) throw new Error(`Referência Python falhou:\n${proc.stderr}`);
+    pythonOutput = proc.stdout;
+  } finally {
+    fs.rmSync(integrated, { recursive: true, force: true });
+  }
+  const reference = JSON.parse(pythonOutput) as {
+    python: string;
+    results: ReferenceResult[];
+    conversations: Array<{ name: string; turns: Array<{ response: RehResponse; state: State }> }>;
+  };
   if (reference.results.length !== scenarios.length) throw new Error("Quantidade inesperada de resultados Python");
   const engine = buildRehEngine({ llm: new StubLlmAdapter() });
   const results = [];
@@ -103,12 +144,36 @@ async function main() {
       estadoIgual: JSON.stringify(state) === JSON.stringify(original.state),
     });
   }
+  const conversationResults = [];
+  for (const [index, conversation] of conversations.entries()) {
+    const original = reference.conversations[index];
+    if (!original || original.name !== conversation.name || original.turns.length !== conversation.queries.length) {
+      throw new Error("Resultado de conversa Python ausente ou fora de ordem");
+    }
+    const manager = new ConversationManager();
+    const turns = [];
+    for (const [turnIndex, query] of conversation.queries.entries()) {
+      const resposta = await engine.process(query, manager, []);
+      const estado = {
+        consecutiveFallbacks: manager.consecutiveFallbacks,
+        handoffActive: manager.handoffActive,
+        lastTma: manager.lastTma,
+      };
+      turns.push({
+        consulta: query,
+        python: { resposta: original.turns[turnIndex].response, estado: original.turns[turnIndex].state },
+        typescript: { resposta, estado },
+      });
+    }
+    conversationResults.push({ cenario: conversation.name, turnos: turns });
+  }
   const out = {
     geradoEm: new Date().toISOString(),
     ambiente: { node: process.version, python: reference.python, plataforma: os.platform(), arquitetura: os.arch() },
-    origemPython: "techbot_vr2_melhorias/entrega/engine; módulos e dados ausentes do TECHBOOT-REH commit 414f802ce42cf1961f8dcef70d37f32abb44b7b6",
+    origemPython: `melhoria-techbot entrega/engine, commit ${improvementCommit}, integrado ao TECHBOOT-REH commit ${baseCommit}, clones limpos`,
     metodologia: "LLM desligada, 10 aquecimentos e 80 amostras por consulta/versão, nova sessão por medição; execuções sequenciais em processos e runtimes diferentes, sem carga concorrente. Índices já carregados. p95 nearest-rank. Não isola o padrão nem demonstra significância estatística.",
     resultados: results,
+    conversas: conversationResults,
   };
   const docs = path.join(root, "docs");
   fs.writeFileSync(path.join(docs, "comparativo-metricas.json"), JSON.stringify(out, null, 2) + "\n");
@@ -122,12 +187,12 @@ async function main() {
       <rect x="200" y="${y + 13}" width="${after.toFixed(2)}" height="13" fill="#0f766e"/><text x="${(207 + after).toFixed(2)}" y="${y + 24}" font-size="12">${r.typescript.medianaMs.toFixed(3)} ms</text>`;
   }).join("\n");
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="820" height="740" viewBox="0 0 820 740" role="img" aria-labelledby="title desc">
-  <title id="title">Latência: Python original e TypeScript Strategy</title>
+  <title id="title">Latência: melhoria Python integrada e TypeScript Strategy</title>
   <desc id="desc">Medianas locais por cenário. Não isola o efeito do padrão.</desc>
   <rect width="820" height="740" fill="#f8fafc"/><g font-family="Segoe UI, sans-serif" fill="#1e293b">
-  <text x="20" y="35" font-size="21" font-weight="700">Python original × TypeScript Strategy</text>
+  <text x="20" y="35" font-size="21" font-weight="700">Melhoria Python integrada × TypeScript Strategy</text>
   <text x="20" y="60" font-size="13">Latência mediana local (menor é mais rápido), LLM desligada</text>
-  <rect x="20" y="72" width="12" height="12" fill="#64748b"/><text x="38" y="83" font-size="13">Python original</text>
+  <rect x="20" y="72" width="12" height="12" fill="#64748b"/><text x="38" y="83" font-size="13">Melhoria Python</text>
   <rect x="190" y="72" width="12" height="12" fill="#0f766e"/><text x="208" y="83" font-size="13">TypeScript Strategy</text>
   ${rows}
   <text x="20" y="715" font-size="12">Runtimes e busca distintos; o gráfico não isola o efeito do Strategy.</text></g></svg>\n`;

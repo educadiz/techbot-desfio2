@@ -23,7 +23,7 @@ import type { RehKnowledgePort } from "../ports/knowledgePort.js";
 import { isRadioFrequencyQuery } from "./intent.js";
 import type { RehResponse } from "./schema.js";
 
-const MHZ_RE = /(\d{3}\.\d+)\s*MHz/gi;
+const MHZ_RE = /(\d{3}\.\d+)\s*MHz/i;
 const RWY_RE = /\b(\d{2}[LRC]?\s*\/\s*\d{2}[LRC]?)\b/i;
 const ICAO_RE = /\b(sbsp|sbrj|sbgr|sbsps|sbrf)\b/i;
 const SUPPORTED_AD = new Set(["SBSP", "SBRJ", "SBRF"]);

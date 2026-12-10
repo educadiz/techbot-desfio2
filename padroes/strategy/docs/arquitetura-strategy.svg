@@ -3,7 +3,7 @@
   <desc id="desc">À esquerda, o motor Python concentra as decisões locais e de LLM. À direita, o motor TypeScript mantém guardas e delega a política de resposta a estratégias.</desc>
   <rect width="1000" height="420" fill="#f8fafc"/>
   <g font-family="Segoe UI, sans-serif" fill="#1e293b">
-    <text x="250" y="38" text-anchor="middle" font-size="21" font-weight="700">Inicial: Python</text>
+    <text x="250" y="38" text-anchor="middle" font-size="21" font-weight="700">Inicial: melhoria Python integrada</text>
     <text x="750" y="38" text-anchor="middle" font-size="21" font-weight="700">Nova versão: TypeScript + Strategy</text>
     <rect x="50" y="65" width="400" height="300" rx="12" fill="#e2e8f0" stroke="#94a3b8"/>
     <text x="250" y="98" text-anchor="middle" font-size="16" font-weight="700">RehEngine.process</text>
@@ -12,7 +12,7 @@
     <rect x="85" y="195" width="330" height="125" rx="8" fill="#fff" stroke="#94a3b8"/>
     <text x="250" y="228" text-anchor="middle" font-size="15">Decisões de LLM e resposta local</text>
     <text x="250" y="258" text-anchor="middle" font-size="15">Corredor / clima / fallback</text>
-    <text x="250" y="292" text-anchor="middle" font-size="13" fill="#475569">Política concentrada no método</text>
+    <text x="250" y="292" text-anchor="middle" font-size="13" fill="#475569">Escolha no método; funções já modulares</text>
     <rect x="550" y="65" width="400" height="72" rx="10" fill="#ccfbf1" stroke="#0f766e"/>
     <text x="750" y="94" text-anchor="middle" font-size="16" font-weight="700">RehEngine.process</text>
     <text x="750" y="116" text-anchor="middle" font-size="14">Guardas e fatos antes da estratégia</text>

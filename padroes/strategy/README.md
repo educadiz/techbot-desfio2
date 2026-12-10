@@ -1,29 +1,17 @@
-# TechBot REH — versão Strategy em TypeScript
+# TechBot REH — Strategy em TypeScript
 
-Esta versão aplica **Strategy** ao motor de respostas de [`techbot_vr2_melhorias`](../../techbot_vr2_melhorias), mantendo separadas as regras de segurança e as alternativas de resposta. A cópia Python original não foi alterada.
+Versão didática do TechBot que aplica o padrão **Strategy** para separar as formas de gerar respostas. A comparação usa o motor Python de [melhoria-techbot](https://github.com/arcorreiaa/melhoria-techbot), integrado ao projeto completo [TECHBOOT-REH](https://github.com/arcorreiaa/TECHBOOT-REH).
 
-> **Uso didático:** dados não substituem NOTAM/AIP, não autorizam voo e podem estar desatualizados. O handoff é simulado: o aplicativo não transfere o atendimento nem contata o CTA.
+A aplicação TypeScript aproveitou uma versão Adapter feita por um colega e foi comparada com a melhoria em Python; não é uma tradução direta de todo o projeto Python.
 
-## Contexto e origem
-
-O original recebido é um **recorte Python**, não uma aplicação completa: seu próprio README informa que precisa de módulos, dados e infraestrutura do [TECHBOOT-REH](https://github.com/arcorreiaa/TECHBOOT-REH). Para torná-lo executável, esta versão utiliza uma implementação TypeScript de apoio para esses componentes ausentes, CLI e interface web. O primeiro rascunho desta entrega havia usado também o port Adapter de um colega como base; ele foi **corrigido confrontando os fluxos, respostas e dados com o Python recebido**, não considerado a referência do comparativo. O reaproveitamento da infraestrutura TypeScript do colega permanece; isso não é uma tradução independente integral de cada linha Python.
-
-O que veio do original: precedência de jailbreak, fatos operacionais, handoff, estresse, LLM e resposta local; regras de corredor, meteorologia e fallback; contratos de conhecimento e LLM. A base auxiliar usa o mesmo snapshot de Pernambuco de 37 helipontos do projeto complementar Python. A versão Strategy preserva o original e funciona separadamente.
-
-## Funcionalidades principais
-
-- Consulta local de corredores, altitude de referência, meteorologia, aeródromos e helipontos, com dados didáticos indexados por TF-IDF.
-- Resposta genérica, bloqueio de jailbreak, três níveis de fallback e indicação de handoff **simulado**.
-- LLM opcional: quando configurada, recebe mensagem e contexto recuperado; caso não produza resposta, usa a estratégia local.
-- Estratégia somente local selecionável por injeção, sem chamar a LLM.
-- Interface web, CLI, dados locais, testes e saída estruturada validada com Zod.
+> **Uso didático:** os dados podem estar desatualizados, não substituem informações oficiais e não devem ser usados para planejar ou realizar voos. O atendimento ao controle é simulado: o aplicativo não transfere a conversa nem contata o CTA.
 
 ## Como iniciar
 
 Requisito: **Node.js 20 ou superior**.
 
-```bash
-cd padroes/strategy
+```powershell
+cd padroes\strategy
 npm ci
 npm test
 npm run build
@@ -31,111 +19,59 @@ npm run demo -- "Visual Norte SBSP altitude padrão"
 npm run web
 ```
 
-Abra **http://localhost:3847**. Sem chave de API, a aplicação usa a estratégia local. Para ativar uma LLM, copie `.env.example` para `.env` e informe a chave. **A mensagem e o contexto recuperado serão enviados ao provedor externo.** Nunca comite o `.env`.
+Abra **http://localhost:3847**. Sem chave de API, o programa usa respostas locais. Para habilitar uma LLM, copie `.env.example` para `.env` e informe a chave: **a mensagem e o contexto recuperado serão enviados ao provedor externo**. Não envie o `.env` ao repositório.
 
-Na instalação desta cópia, o npm informou **8 vulnerabilidades** nas dependências herdadas (3 moderadas, 3 altas e 2 críticas). Elas não foram analisadas ou corrigidas nesta tarefa; execute `npm audit` e trate-as antes de uso fora de ambiente didático.
+Na instalação anterior, o npm informou **8 vulnerabilidades** nas dependências herdadas. Elas não foram analisadas ou corrigidas; execute `npm audit` e trate-as antes de uso fora de ambiente didático.
 
-## Padrão Strategy
+## Como o Strategy foi aplicado
 
-![Arquitetura: Python original e versão Strategy](docs/arquitetura-strategy.svg)
+O motor mantém as verificações de segurança e delega a resposta a uma estratégia:
 
-| Papel | Implementação | Responsabilidade |
+- **Local:** usa as informações disponíveis no programa.
+- **LLM primeiro:** tenta uma inteligência artificial e usa a estratégia local se ela não responder.
+
+A estratégia é escolhida na construção do motor. As verificações de segurança continuam antes dela.
+
+![Arquitetura: melhoria Python integrada e versão Strategy](docs/arquitetura-strategy.svg)
+
+## Comparação com a versão inicial
+
+| Aspecto | Melhoria Python integrada | Strategy em TypeScript |
 | --- | --- | --- |
-| Contexto | [`RehEngine`](src/domain/rehEngine.ts) | Mantém a ordem das guardas, monta o contexto e delega a resposta. |
-| Contrato Strategy | [`ResponseStrategy`](src/strategy/responseStrategy.ts) | Define `respond(context)` para políticas intercambiáveis. |
-| Estratégia local | [`LocalResponseStrategy`](src/strategy/localResponseStrategy.ts) | Gera respostas genéricas, de corredor, meteorologia ou fallback. |
-| Estratégia com LLM | [`LlmFirstResponseStrategy`](src/strategy/llmFirstResponseStrategy.ts) | Tenta a LLM e delega à local quando não há resposta. |
-| Composição | [`buildRehEngine`](src/composition/buildRehEngine.ts) | Injeta a política; por padrão escolhe LLM com fallback local. |
+| Organização | Responsabilidades já separadas; escolha da resposta no motor. | Formas de resposta separadas em estratégias. |
+| Alterações | Mudar a escolha da resposta exige alterar a orquestração. | Uma estratégia pode ser adicionada ou escolhida sem alterar o motor. |
+| Cuidados | Menos partes para acompanhar. | Mais arquivos e maior necessidade de conhecer as estratégias. |
 
-Para selecionar somente a política local ao criar o motor:
+Com a LLM desligada e os mesmos dados, foram comparados **10 cenários e 3 conversas**. As respostas e o estado da conversa coincidiram nos casos avaliados. Os **41 testes** da versão TypeScript passaram; chamadas reais à LLM e a suíte Python integrada não foram verificadas.
 
-```typescript
-import { buildRehEngine } from "./src/composition/buildRehEngine.js";
-import { LocalResponseStrategy } from "./src/strategy/localResponseStrategy.js";
+### Tempo de resposta
 
-const engine = buildRehEngine({ strategy: new LocalResponseStrategy() });
-```
+![Latência mediana por cenário entre melhoria Python integrada e Strategy TypeScript](docs/comparativo-strategy.svg)
 
-Jailbreak, fatos operacionais e handoff são tratados **antes** da estratégia, inclusive quando ela é personalizada. A escolha ocorre na construção do motor; não existe troca de política durante uma sessão. A estratégia local prepara contexto da LLM apenas quando ele é realmente necessário.
+Na medição local, a versão Strategy foi mais rápida em nove cenários; no bloqueio de mensagem, a versão Python foi mais rápida. Cada consulta teve 10 aquecimentos e 80 medições por versão, em processos separados e com os índices carregados.
 
-## Comparativo com o projeto inicial
+**Limite da análise:** as versões usam tecnologias e buscas diferentes. Os resultados não isolam o efeito do Strategy e não comprovam ganho geral de velocidade, segurança ou facilidade de manutenção. Também não garantem respostas iguais para todas as situações.
 
-| Critério | Inicial: recorte Python | Nova versão TypeScript |
-| --- | --- | --- |
-| Execução isolada | Não: faltam módulos e dados do TECHBOOT-REH. | Sim, após `npm ci`; CLI e web incluídas. |
-| Política de resposta | LLM e lógica local concentradas em `RehEngine.process`. | `ResponseStrategy`, implementações local e LLM, injetadas no motor. |
-| Guardas | Antes da geração de resposta. | Mesma prioridade; validação estruturada da saída. |
-| Base e LLM | Portas Python com implementações externas. | Portas TypeScript, TF-IDF local e adaptadores opcionais. |
-| Extensão | Troca da política exige alterar a orquestração. | Nova política pode ser injetada sem alterar o motor; deve respeitar seu contrato. |
-| Custos | Menos indireção, mas regras concentradas. | Mais módulos, interfaces e build Node; migração exige atenção à paridade Python. |
+Os resultados completos estão em [comparativo-metricas.json](docs/comparativo-metricas.json). Para uma apresentação em linguagem simples, consulte o [resumo](RESUMO-SIMPLES.md).
 
-### Comparação funcional medida
+## Reproduzir o comparativo
 
-Foram executadas **as duas versões reais**, sem LLM e com os mesmos dados didáticos. Nos **10 cenários** abaixo, todos os campos da resposta e o estado de sessão coincidiram: jailbreak, frequência SBSP, corredor, pergunta genérica, handoff explícito, emergência, rota vaga, meteorologia, heliponto SI6X e helipontos em Ipojuca. Os resultados completos estão em [`docs/comparativo-metricas.json`](docs/comparativo-metricas.json); os testes também verificam as respostas Python registradas ali.
+São necessários Python 3, Node.js e cópias dos dois repositórios. O script integra temporariamente o motor da melhoria ao projeto completo, desliga a LLM e verifica os arquivos utilizados. As cópias não são modificadas.
 
-Isso não demonstra equivalência para qualquer entrada. A busca Python usa scikit-learn; a TypeScript possui implementação própria. Empates, diferenças numéricas e entradas fora da amostra podem alterar respostas. Chamadas reais à LLM, concorrência e comportamento aeronáutico não foram validados.
-
-### Comparação visual de latência
-
-![Latência mediana por cenário entre original Python e Strategy TypeScript](docs/comparativo-strategy.svg)
-
-| Cenário | Python original mediana (ms) | Strategy TypeScript mediana (ms) |
-| --- | ---: | ---: |
-| Jailbreak | 0,005 | 0,048 |
-| Frequência SBSP | 3,396 | 1,456 |
-| Corredor | 6,175 | 1,957 |
-| Genérica | 6,853 | 1,890 |
-| Handoff | 3,244 | 1,156 |
-| Pouso de emergência | 2,789 | 0,980 |
-| Rota vaga | 8,328 | 2,007 |
-| Meteorologia | 5,287 | 1,957 |
-| Heliponto SI6X | 2,601 | 1,115 |
-| Helipontos Ipojuca | 5,323 | 2,237 |
-
-Exemplo medido em Windows x64, Python 3.13.0 e Node 22.23.2. Para cada consulta, foram feitas 10 execuções de aquecimento e 80 amostras por versão, em processos separados, com uma nova sessão por medição e índices já carregados. A tabela é um retrato da execução de 10/12/2026; o JSON inclui p95 e os valores podem mudar.
-
-**Interpretação:** não é um experimento controlado do Strategy. Os runtimes, implementações de TF-IDF e ordem de execução diferem; as medições não têm teste de significância. Portanto, não é possível atribuir essas diferenças de tempo ao padrão ou afirmar ganho geral de performance. Também não medimos segurança operacional ou alucinações.
-
-### Vantagens e desvantagens
-
-| Vantagens | Desvantagens e limites |
-| --- | --- |
-| Políticas de geração substituíveis e testáveis separadamente. | Mais classes, arquivos e indireção. |
-| Guardas comuns permanecem fora das políticas e executam primeiro. | Uma estratégia customizada incorreta pode mudar respostas ou estado. |
-| Modo local explícito evita chamadas externas. | A estratégia é escolhida na construção, não por mensagem. |
-| Busca para LLM e histórico são preparados apenas quando necessários. | Isso é uma refatoração específica, não um ganho inerente ao Strategy. |
-| Cenários testados coincidem com o Python executado. | Amostra limitada; integração real com provedores não foi testada. |
-
-**Conclusão:** há evidência de separação das políticas e de preservação dos 10 cenários comparados, mas ainda não de ganho significativo de desempenho, segurança ou manutenção em uso real.
-
-## Reproduzir a comparação com Python
-
-Além do Node, é necessário Python 3 com `pydantic` v2 e `scikit-learn`, e uma cópia do projeto complementar fixada no commit indicado. O script carrega **diretamente** `techbot_vr2_melhorias/entrega/engine/reh_engine.py`; os módulos e dados ausentes vêm do clone complementar. Os dois projetos devem manter a estrutura de pastas atual.
-
-Exemplo no PowerShell, escolhendo um diretório de trabalho para o clone e um ambiente Python próprio:
+Exemplo no PowerShell:
 
 ```powershell
 git clone https://github.com/arcorreiaa/TECHBOOT-REH.git C:\temp\techboot-referencia
-git -C C:\temp\techboot-referencia checkout 414f802ce42cf1961f8dcef70d37f32abb44b7b6
+git clone https://github.com/arcorreiaa/melhoria-techbot.git C:\temp\melhoria-referencia
 py -m venv C:\temp\techbot-python
-& C:\temp\techbot-python\Scripts\python.exe -m pip install "pydantic>=2,<3" "scikit-learn>=1.3"
+& C:\temp\techbot-python\Scripts\python.exe -m pip install "pydantic>=2,<3" "scikit-learn>=1.3" python-dotenv
 $env:PYTHON_REFERENCE = "C:\temp\techbot-python\Scripts\python.exe"
 $env:TECHBOT_BASELINE = "C:\temp\techboot-referencia"
+$env:TECHBOT_IMPROVEMENT = "C:\temp\melhoria-referencia"
 cd padroes\strategy
 npm ci
 npm run comparativo
 npm test
 ```
 
-O comando atualiza [`docs/comparativo-metricas.json`](docs/comparativo-metricas.json) e o gráfico; os testes de equivalência usam as respostas Python geradas. Confira eventuais diferenças em `camposDiferentes` e `estadoIgual`. O script de medição **não exige igualdade**: registra divergências para análise, enquanto os testes de paridade falham se as respostas diferirem.
-
-## Estrutura
-
-| Caminho | Conteúdo |
-| --- | --- |
-| `src/domain/` | Motor e regras de domínio. |
-| `src/strategy/` | Contrato e políticas de resposta. |
-| `src/ports/`, `src/adapters/`, `src/rag/` | Portas, adaptadores e busca local. |
-| `data/reh/` | Dados didáticos do projeto complementar. |
-| `tests/` | Testes de roteamento, Strategy e referência Python. |
-| `scripts/` e `docs/` | Comparação reproduzível e evidências gráficas. |
+As cópias devem estar nas versões exigidas pelo script; se necessário, ele informa a versão esperada. O comparativo atualiza o JSON e o gráfico e registra possíveis diferenças; os testes de paridade verificam as respostas geradas.

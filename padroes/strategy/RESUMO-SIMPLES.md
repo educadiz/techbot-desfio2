@@ -1,44 +1,66 @@
-# TechBot: comparação simples entre as versões
+# TechBot: resumo para apresentar à equipe
 
-## Qual era o objetivo?
+## 1. O que queríamos fazer?
 
-Organizar o TechBot para facilitar futuras mudanças, mantendo suas principais respostas. A versão inicial foi preservada, e a nova foi criada separadamente.
+Organizar o TechBot para facilitar futuras mudanças na maneira como ele responde, procurando manter as respostas que já oferecia.
 
-## O que mudou?
+Para comparar, usamos a melhoria em Python do [melhoria-techbot](https://github.com/arcorreiaa/melhoria-techbot) junto com os arquivos necessários do [TECHBOOT-REH](https://github.com/arcorreiaa/TECHBOOT-REH). A nova versão foi criada separadamente, aproveitando uma versão em TypeScript feita por um colega.
 
-| Versão inicial | Nova versão |
-| --- | --- |
-| As decisões sobre como responder ficavam mais concentradas em um mesmo lugar. | As diferentes formas de responder foram separadas e organizadas. |
-| O material recebido precisava de partes de outro projeto para funcionar. | A nova versão inclui o necessário para rodar no computador, depois da instalação. |
-| Para mudar a forma de responder, era preciso mexer na parte central do programa. | Fica mais fácil escolher ou acrescentar uma forma de responder sem mudar essa parte central. |
+## 2. O que mudou?
 
-O nome dado a essa organização é **Strategy**. Podemos pensar nela como escolher entre caminhos diferentes para chegar a uma resposta: usar as informações disponíveis no próprio programa ou tentar uma inteligência artificial e, caso ela não responda, usar as informações locais.
+Imagine que o programa tem **caminhos diferentes para chegar a uma resposta**:
 
-As verificações de segurança continuam acontecendo antes da escolha do caminho.
+1. Usar as informações disponíveis no próprio programa.
+2. Tentar uma inteligência artificial e, se ela não responder, usar as informações locais.
 
-## Vantagens da nova versão
+Na versão inicial, várias partes já eram separadas, mas a escolha entre essas formas de responder ficava concentrada em uma parte central. Na nova versão, organizamos cada forma de resposta separadamente. Essa organização recebe o nome de **Strategy**.
 
-- **Mais organizada:** cada forma de resposta tem seu próprio espaço.
-- **Mais fácil de adaptar:** novas formas de responder podem ser acrescentadas com menos mudanças na parte central.
-- **Pode funcionar sem inteligência artificial externa:** nesse caso, usa as informações disponíveis no próprio programa.
-- **Tem uma página para interação:** é possível conversar com o programa pelo navegador.
+As verificações de segurança continuam acontecendo antes da escolha da resposta.
 
-## Desvantagens e cuidados
+## 3. Comparação rápida
 
-- **Há mais partes para conhecer:** a separação facilita mudanças, mas pode tornar o projeto menos simples para quem está começando.
-- **Uma mudança mal feita ainda pode causar erros:** a organização, sozinha, não garante respostas corretas.
-- **Ainda há verificações pendentes:** foram identificados problemas nas ferramentas usadas pelo projeto que precisam ser analisados antes de um uso mais amplo.
-- **Os dados são apenas para estudo:** o programa não substitui informações oficiais nem deve ser usado para planejar ou realizar voos.
-- **O atendimento ao controle é simulado:** o programa não transfere a conversa nem contata o controle de tráfego aéreo.
+| Pergunta | Versão inicial | Nova versão |
+| --- | --- | --- |
+| Como escolhe a resposta? | A decisão fica na parte central do programa. | A decisão usa formas de resposta organizadas separadamente. |
+| Como adicionar outra forma? | É necessário alterar a parte central. | É possível acrescentar uma opção sem alterar essa parte. |
+| É mais simples de entender? | Tem menos partes para acompanhar. | Tem mais partes, mas cada uma tem uma função mais definida. |
+| Precisa de inteligência artificial externa? | Não para funcionar localmente. | Também não: pode usar somente informações locais. |
 
-## O que foi observado na comparação?
+## 4. Vantagens e desvantagens
 
-Foram feitas dez perguntas ou situações nas duas versões, como consulta de corredor, meteorologia e pedido de atendimento. **Nesses dez casos, as respostas e o estado da conversa coincidiram.** Isso é um bom sinal, mas não garante que as versões se comportem da mesma forma em todas as situações.
+**Vantagens da nova versão**
 
-Em algumas medições, a nova versão respondeu mais rápido; em outra, a inicial foi mais rápida. Como as versões usam tecnologias diferentes, **não podemos afirmar que a nova organização, por si só, deixou o programa mais rápido**.
+- Facilita acrescentar ou trocar uma forma de responder.
+- Deixa mais claro onde encontrar cada forma de resposta.
+- Permite testar essas formas separadamente.
 
-## Sugestão de fala para a apresentação
+**Desvantagens e cuidados**
 
-> “Nosso objetivo foi organizar melhor o TechBot sem mudar suas principais respostas. Antes, a escolha de como responder ficava concentrada em uma parte do programa. Agora, separamos as opções: ele pode responder com as informações locais ou tentar uma inteligência artificial e, se necessário, usar a resposta local. Isso facilita futuras mudanças, embora acrescente mais partes ao projeto. Nas dez situações comparadas, as respostas foram iguais. Ainda precisamos de mais avaliações para afirmar que houve uma melhora geral de velocidade ou segurança.”
+- Há mais arquivos e partes para conhecer.
+- Uma forma de resposta mal construída ainda pode causar erros.
+- A mudança de organização, sozinha, não garante respostas mais corretas ou seguras.
 
-Para quem quiser consultar os detalhes e gráficos, eles estão no [README da nova versão](README.md).
+## 5. O que observamos?
+
+Fizemos **10 comparações de perguntas ou situações** e analisamos **3 conversas**, sem usar inteligência artificial externa. Nos casos analisados, as respostas e o andamento das conversas foram iguais.
+
+Também medimos o tempo de resposta:
+
+- A nova versão foi mais rápida em **9 dos 10 exemplos**.
+- No exemplo de bloqueio de mensagem, a versão inicial foi mais rápida.
+
+Esses resultados são um sinal positivo, mas **não provam que o Strategy tornou o programa mais rápido**. As versões usam tecnologias diferentes e foram medidas em momentos separados. Precisaríamos de mais testes para chegar a uma conclusão geral.
+
+Os dados do programa são apenas para estudo: não devem ser usados para planejar ou realizar voos. O pedido de atendimento ao controle é simulado; o programa não contata o controle de tráfego aéreo.
+
+## 6. Sugestão de fala
+
+> “Nosso objetivo foi organizar melhor o TechBot para facilitar mudanças futuras, procurando manter suas respostas. A versão inicial já tinha algumas partes separadas, mas a escolha de como responder ficava concentrada em uma delas.
+>
+> Na nova versão, organizamos as formas de resposta separadamente. Assim, podemos acrescentar outra opção sem precisar mudar a parte central. Essa organização é chamada de Strategy.
+>
+> Comparamos dez situações e três conversas, sem usar inteligência artificial externa. Nesses casos, as respostas e o andamento das conversas foram iguais. A nova versão também foi mais rápida em nove situações, mas não podemos dizer que isso aconteceu apenas por causa do Strategy, pois as tecnologias usadas são diferentes.
+>
+> Nossa principal conclusão é que a nova organização ajuda a preparar o projeto para mudanças futuras, mas acrescenta partes para entender e ainda precisa de mais avaliações.”
+
+O gráfico e os detalhes da comparação estão no [README](README.md).

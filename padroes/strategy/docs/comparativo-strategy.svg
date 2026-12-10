@@ -1,39 +1,39 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="820" height="740" viewBox="0 0 820 740" role="img" aria-labelledby="title desc">
-  <title id="title">Latência: Python original e TypeScript Strategy</title>
+  <title id="title">Latência: melhoria Python integrada e TypeScript Strategy</title>
   <desc id="desc">Medianas locais por cenário. Não isola o efeito do padrão.</desc>
   <rect width="820" height="740" fill="#f8fafc"/><g font-family="Segoe UI, sans-serif" fill="#1e293b">
-  <text x="20" y="35" font-size="21" font-weight="700">Python original × TypeScript Strategy</text>
+  <text x="20" y="35" font-size="21" font-weight="700">Melhoria Python integrada × TypeScript Strategy</text>
   <text x="20" y="60" font-size="13">Latência mediana local (menor é mais rápido), LLM desligada</text>
-  <rect x="20" y="72" width="12" height="12" fill="#64748b"/><text x="38" y="83" font-size="13">Python original</text>
+  <rect x="20" y="72" width="12" height="12" fill="#64748b"/><text x="38" y="83" font-size="13">Melhoria Python</text>
   <rect x="190" y="72" width="12" height="12" fill="#0f766e"/><text x="208" y="83" font-size="13">TypeScript Strategy</text>
   <text x="20" y="120" font-size="13">Jailbreak</text>
-      <rect x="200" y="105" width="0.26" height="13" fill="#64748b"/><text x="207.26" y="116" font-size="12">0.005 ms</text>
-      <rect x="200" y="123" width="2.48" height="13" fill="#0f766e"/><text x="209.48" y="134" font-size="12">0.048 ms</text>
+      <rect x="200" y="105" width="0.41" height="13" fill="#64748b"/><text x="207.41" y="116" font-size="12">0.012 ms</text>
+      <rect x="200" y="123" width="1.52" height="13" fill="#0f766e"/><text x="208.52" y="134" font-size="12">0.044 ms</text>
 <text x="20" y="178" font-size="13">Frequência SBSP</text>
-      <rect x="200" y="163" width="175.35" height="13" fill="#64748b"/><text x="382.35" y="174" font-size="12">3.396 ms</text>
-      <rect x="200" y="181" width="75.18" height="13" fill="#0f766e"/><text x="282.18" y="192" font-size="12">1.456 ms</text>
+      <rect x="200" y="163" width="161.66" height="13" fill="#64748b"/><text x="368.66" y="174" font-size="12">4.687 ms</text>
+      <rect x="200" y="181" width="50.98" height="13" fill="#0f766e"/><text x="257.98" y="192" font-size="12">1.478 ms</text>
 <text x="20" y="236" font-size="13">Corredor</text>
-      <rect x="200" y="221" width="318.83" height="13" fill="#64748b"/><text x="525.83" y="232" font-size="12">6.175 ms</text>
-      <rect x="200" y="239" width="101.05" height="13" fill="#0f766e"/><text x="308.05" y="250" font-size="12">1.957 ms</text>
+      <rect x="200" y="221" width="430.00" height="13" fill="#64748b"/><text x="637.00" y="232" font-size="12">12.467 ms</text>
+      <rect x="200" y="239" width="73.29" height="13" fill="#0f766e"/><text x="280.29" y="250" font-size="12">2.125 ms</text>
 <text x="20" y="294" font-size="13">Genérica</text>
-      <rect x="200" y="279" width="353.84" height="13" fill="#64748b"/><text x="560.84" y="290" font-size="12">6.853 ms</text>
-      <rect x="200" y="297" width="97.59" height="13" fill="#0f766e"/><text x="304.59" y="308" font-size="12">1.890 ms</text>
+      <rect x="200" y="279" width="404.20" height="13" fill="#64748b"/><text x="611.20" y="290" font-size="12">11.719 ms</text>
+      <rect x="200" y="297" width="54.36" height="13" fill="#0f766e"/><text x="261.36" y="308" font-size="12">1.576 ms</text>
 <text x="20" y="352" font-size="13">Handoff</text>
-      <rect x="200" y="337" width="167.50" height="13" fill="#64748b"/><text x="374.50" y="348" font-size="12">3.244 ms</text>
-      <rect x="200" y="355" width="59.69" height="13" fill="#0f766e"/><text x="266.69" y="366" font-size="12">1.156 ms</text>
+      <rect x="200" y="337" width="157.42" height="13" fill="#64748b"/><text x="364.42" y="348" font-size="12">4.564 ms</text>
+      <rect x="200" y="355" width="29.52" height="13" fill="#0f766e"/><text x="236.52" y="366" font-size="12">0.856 ms</text>
 <text x="20" y="410" font-size="13">Pouso de emergência</text>
-      <rect x="200" y="395" width="144.00" height="13" fill="#64748b"/><text x="351.00" y="406" font-size="12">2.789 ms</text>
-      <rect x="200" y="413" width="50.60" height="13" fill="#0f766e"/><text x="257.60" y="424" font-size="12">0.980 ms</text>
+      <rect x="200" y="395" width="170.70" height="13" fill="#64748b"/><text x="377.70" y="406" font-size="12">4.949 ms</text>
+      <rect x="200" y="413" width="28.80" height="13" fill="#0f766e"/><text x="235.80" y="424" font-size="12">0.835 ms</text>
 <text x="20" y="468" font-size="13">Rota vaga</text>
-      <rect x="200" y="453" width="430.00" height="13" fill="#64748b"/><text x="637.00" y="464" font-size="12">8.328 ms</text>
-      <rect x="200" y="471" width="103.63" height="13" fill="#0f766e"/><text x="310.63" y="482" font-size="12">2.007 ms</text>
+      <rect x="200" y="453" width="336.18" height="13" fill="#64748b"/><text x="543.18" y="464" font-size="12">9.747 ms</text>
+      <rect x="200" y="471" width="37.94" height="13" fill="#0f766e"/><text x="244.94" y="482" font-size="12">1.100 ms</text>
 <text x="20" y="526" font-size="13">Meteorologia</text>
-      <rect x="200" y="511" width="272.98" height="13" fill="#64748b"/><text x="479.98" y="522" font-size="12">5.287 ms</text>
-      <rect x="200" y="529" width="101.05" height="13" fill="#0f766e"/><text x="308.05" y="540" font-size="12">1.957 ms</text>
+      <rect x="200" y="511" width="223.19" height="13" fill="#64748b"/><text x="430.19" y="522" font-size="12">6.471 ms</text>
+      <rect x="200" y="529" width="38.22" height="13" fill="#0f766e"/><text x="245.22" y="540" font-size="12">1.108 ms</text>
 <text x="20" y="584" font-size="13">Heliponto SI6X</text>
-      <rect x="200" y="569" width="134.30" height="13" fill="#64748b"/><text x="341.30" y="580" font-size="12">2.601 ms</text>
-      <rect x="200" y="587" width="57.57" height="13" fill="#0f766e"/><text x="264.57" y="598" font-size="12">1.115 ms</text>
+      <rect x="200" y="569" width="77.64" height="13" fill="#64748b"/><text x="284.64" y="580" font-size="12">2.251 ms</text>
+      <rect x="200" y="587" width="22.01" height="13" fill="#0f766e"/><text x="229.01" y="598" font-size="12">0.638 ms</text>
 <text x="20" y="642" font-size="13">Helipontos Ipojuca</text>
-      <rect x="200" y="627" width="274.84" height="13" fill="#64748b"/><text x="481.84" y="638" font-size="12">5.323 ms</text>
-      <rect x="200" y="645" width="115.50" height="13" fill="#0f766e"/><text x="322.50" y="656" font-size="12">2.237 ms</text>
+      <rect x="200" y="627" width="180.32" height="13" fill="#64748b"/><text x="387.32" y="638" font-size="12">5.228 ms</text>
+      <rect x="200" y="645" width="42.11" height="13" fill="#0f766e"/><text x="249.11" y="656" font-size="12">1.221 ms</text>
   <text x="20" y="715" font-size="12">Runtimes e busca distintos; o gráfico não isola o efeito do Strategy.</text></g></svg>

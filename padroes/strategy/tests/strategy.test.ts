@@ -30,6 +30,16 @@ const metrics = JSON.parse(fs.readFileSync(new URL("../docs/comparativo-metricas
       estado: { consecutiveFallbacks: number; handoffActive: boolean; lastTma: string | null };
     };
   }>;
+  conversas: Array<{
+    cenario: string;
+    turnos: Array<{
+      consulta: string;
+      python: {
+        resposta: RehResponse;
+        estado: { consecutiveFallbacks: number; handoffActive: boolean; lastTma: string | null };
+      };
+    }>;
+  }>;
 };
 
 function configuredLlm(response: RehResponse | null): LlmGenerationPort {
@@ -50,6 +60,19 @@ describe("Strategy de respostas", () => {
       handoffActive: manager.handoffActive,
       lastTma: manager.lastTma,
     }).toEqual(scenario.python.estado);
+  });
+
+  it.each(metrics.conversas)("reproduz conversa do Python: $cenario", async (conversation) => {
+    const engine = buildRehEngine({ knowledge, llm: new StubLlmAdapter() });
+    const manager = new ConversationManager();
+    for (const turn of conversation.turnos) {
+      expect(await engine.process(turn.consulta, manager, [])).toEqual(turn.python.resposta);
+      expect({
+        consecutiveFallbacks: manager.consecutiveFallbacks,
+        handoffActive: manager.handoffActive,
+        lastTma: manager.lastTma,
+      }).toEqual(turn.python.estado);
+    }
   });
 
   it("mantém a sequência L1, L2 e L3 na mesma conversa", async () => {

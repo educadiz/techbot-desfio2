@@ -1,2 +1,0 @@
-Cada pasta terá o projeto com o padrão implementado para que no final
-façamos a comparação
