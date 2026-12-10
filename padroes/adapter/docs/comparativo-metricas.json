@@ -1,0 +1,32 @@
+{
+  "referenciaBaseline": "TECHBOOT-REH (Python)",
+  "metricasMedidas": {
+    "complexidadeCiclomaticaProcess": {
+      "antes": 30,
+      "depois": 27
+    },
+    "latenciaMedianaMsStub": {
+      "antes": 1.82,
+      "depois": 1.09
+    },
+    "testesRoteamento": {
+      "antes": 21,
+      "depois": 21
+    }
+  },
+  "indicesGrafico": {
+    "antes": {
+      "performance": 50,
+      "seguranca": 75,
+      "controleResposta": 86,
+      "manutenibilidade": 28
+    },
+    "depois": {
+      "performance": 83,
+      "seguranca": 100,
+      "controleResposta": 86,
+      "manutenibilidade": 62
+    }
+  },
+  "legendaIndices": "Performance: escala pela latência mediana (stub). Segurança: checklist documentado no README. Controle de resposta: % de testes com âncora em dado verificável ou recusa. Manutenibilidade: CC do process + gateway desacoplado."
+}
