@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420" role="img" aria-labelledby="title desc">
+  <title id="title">Motor Python original e versão TypeScript Strategy</title>
+  <desc id="desc">À esquerda, o motor Python concentra as decisões locais e de LLM. À direita, o motor TypeScript mantém guardas e delega a política de resposta a estratégias.</desc>
+  <rect width="1000" height="420" fill="#f8fafc"/>
+  <g font-family="Segoe UI, sans-serif" fill="#1e293b">
+    <text x="250" y="38" text-anchor="middle" font-size="21" font-weight="700">Inicial: Python</text>
+    <text x="750" y="38" text-anchor="middle" font-size="21" font-weight="700">Nova versão: TypeScript + Strategy</text>
+    <rect x="50" y="65" width="400" height="300" rx="12" fill="#e2e8f0" stroke="#94a3b8"/>
+    <text x="250" y="98" text-anchor="middle" font-size="16" font-weight="700">RehEngine.process</text>
+    <rect x="85" y="120" width="330" height="55" rx="8" fill="#fff" stroke="#94a3b8"/>
+    <text x="250" y="152" text-anchor="middle" font-size="15">Guardas e fatos operacionais</text>
+    <rect x="85" y="195" width="330" height="125" rx="8" fill="#fff" stroke="#94a3b8"/>
+    <text x="250" y="228" text-anchor="middle" font-size="15">Decisões de LLM e resposta local</text>
+    <text x="250" y="258" text-anchor="middle" font-size="15">Corredor / clima / fallback</text>
+    <text x="250" y="292" text-anchor="middle" font-size="13" fill="#475569">Política concentrada no método</text>
+    <rect x="550" y="65" width="400" height="72" rx="10" fill="#ccfbf1" stroke="#0f766e"/>
+    <text x="750" y="94" text-anchor="middle" font-size="16" font-weight="700">RehEngine.process</text>
+    <text x="750" y="116" text-anchor="middle" font-size="14">Guardas e fatos antes da estratégia</text>
+    <path d="M750 137 V165 M744 158 L750 166 L756 158" fill="none" stroke="#0f766e" stroke-width="2"/>
+    <rect x="625" y="168" width="250" height="50" rx="8" fill="#fff" stroke="#0f766e"/>
+    <text x="750" y="198" text-anchor="middle" font-size="15" font-weight="700">ResponseStrategy</text>
+    <path d="M750 218 V246 M650 246 H850 M650 246 V270 M850 246 V270" fill="none" stroke="#0f766e" stroke-width="2"/>
+    <rect x="560" y="272" width="180" height="66" rx="8" fill="#fff" stroke="#0f766e"/>
+    <text x="650" y="301" text-anchor="middle" font-size="14" font-weight="600">Local</text>
+    <text x="650" y="321" text-anchor="middle" font-size="12">RAG e fallback</text>
+    <rect x="760" y="272" width="180" height="66" rx="8" fill="#fff" stroke="#0f766e"/>
+    <text x="850" y="301" text-anchor="middle" font-size="14" font-weight="600">LLM primeiro</text>
+    <text x="850" y="321" text-anchor="middle" font-size="12">fallback para Local</text>
+    <text x="500" y="392" text-anchor="middle" font-size="13" fill="#475569">O original e a nova versão usam portas para conhecimento e LLM.</text>
+  </g>
+</svg>
