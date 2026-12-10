@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>REH Assistant — ENGSW01</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="st-app">
+      <aside class="sidebar">
+        <h2>Execução</h2>
+        <div class="metric" data-m="messages">
+          <span class="label">Mensagens no chat</span>
+          <span class="value" id="m-messages">0</span>
+        </div>
+        <div class="metric" data-m="pruned">
+          <span class="label">Contexto (podado)</span>
+          <span class="value" id="m-pruned">1</span>
+        </div>
+        <div class="metric" data-m="tokens">
+          <span class="label">Tokens ~</span>
+          <span class="value" id="m-tokens">0</span>
+        </div>
+        <div class="metric" data-m="fallbacks">
+          <span class="label">Fallbacks consecutivos</span>
+          <span class="value" id="m-fallbacks">0</span>
+        </div>
+        <div class="metric" data-m="tma">
+          <span class="label">TMA em contexto</span>
+          <span class="value" id="m-tma">—</span>
+        </div>
+        <div class="metric" data-m="llm">
+          <span class="label">Motor LLM</span>
+          <span class="value" id="m-llm">OFF</span>
+        </div>
+        <p class="caption" id="m-llm-detail"></p>
+        <p class="caption">Conversa geral funciona no modo local; REH + RAG sempre ativos.</p>
+
+        <label class="toggle-row">
+          <input type="checkbox" id="maos-livres" />
+          Mãos livres — ouvir resposta ao chegar
+        </label>
+        <p class="caption">Síntese de voz no navegador (pt-BR), apenas para demonstração.</p>
+
+        <div id="session-status" class="banner ok">Sessão ativa</div>
+
+        <details class="expander">
+          <summary>Prompt de sistema (5 partes)</summary>
+          <pre id="system-prompt"></pre>
+        </details>
+
+        <button type="button" class="btn-secondary" id="reset">Reiniciar sessão</button>
+      </aside>
+
+      <main class="main">
+        <header class="main-header">
+          <h1>🚁 REH Assistant</h1>
+          <p class="subtitle">
+            Assistente conversacional para Rotas Especiais de Helicóptero (RAG + JSON validado + Fallback L1–L3)
+          </p>
+          <p class="banner warn prototype">
+            Protótipo acadêmico com dados didáticos, possivelmente incompletos ou desatualizados. Não use as
+            respostas ou os mapas para planejar ou realizar voos. O aplicativo não contata o CTA nem realiza
+            transferência real.
+          </p>
+        </header>
+
+        <div id="chat" class="chat" aria-live="polite"></div>
+
+        <form class="chat-input" id="form">
+          <input
+            id="prompt"
+            type="text"
+            placeholder="Mensagem (REH, meteo, ou qualquer pergunta — ex.: olá, Visual Norte SBSP)..."
+            autocomplete="off"
+            required
+          />
+          <button type="submit" id="send">Enviar</button>
+        </form>
+      </main>
+    </div>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

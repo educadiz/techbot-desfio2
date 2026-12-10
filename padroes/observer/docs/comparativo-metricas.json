@@ -1,0 +1,56 @@
+{
+  "referenciaBaseline": "TECHBOOT-REH (Python) e padroes/adapter (TypeScript)",
+  "metricasMedidas": {
+    "complexidadeCiclomatica": {
+      "original_process_python": 34,
+      "adapter_process": 30,
+      "observer_process_publico": 1,
+      "observer_decide": 30
+    },
+    "latenciaMedianaMsStub": {
+      "original_python_ref": 1.82,
+      "sem_observadores": 1.709,
+      "com_3_observadores": 1.641,
+      "overheadMs": -0.068
+    },
+    "testes": {
+      "original": 21,
+      "adapter": 21,
+      "observer": 32
+    },
+    "eventosDeDominio": {
+      "original": 0,
+      "adapter": 0,
+      "observer": 5
+    },
+    "custoNovaReacao": {
+      "original": "editar processor.py e/ou app.py",
+      "adapter": "editar RehEngine.process e/ou server.ts",
+      "observer": "1 classe nova + 1 linha no composition root (motor intocado)"
+    }
+  },
+  "indicesGrafico": {
+    "original": {
+      "performance": 50,
+      "seguranca": 75,
+      "controleResposta": 86,
+      "manutenibilidade": 16,
+      "observabilidade": 0
+    },
+    "adapter": {
+      "performance": 53,
+      "seguranca": 100,
+      "controleResposta": 86,
+      "manutenibilidade": 20,
+      "observabilidade": 0
+    },
+    "observer": {
+      "performance": 55,
+      "seguranca": 100,
+      "controleResposta": 86,
+      "manutenibilidade": 70,
+      "observabilidade": 100
+    }
+  },
+  "legendaIndices": "Performance: latência mediana (stub, sem LLM). Segurança: checklist do Adapter (.env, teste de jailbreak, Zod, stub de LLM). Controle de resposta: % dos 21 testes com dado ancorado ou recusa. Manutenibilidade: 0,5×(100−2×maior CC do motor) + 0,5×(% das 4 reações — métricas, auditoria, alerta ATC, bloqueio de sessão — feitas fora do motor via evento). Observabilidade: 20 pontos por tipo de evento de domínio publicado (5 tipos)."
+}

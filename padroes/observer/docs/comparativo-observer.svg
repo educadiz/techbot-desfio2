@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="500" viewBox="0 0 920 500" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">Comparativo TECHBOOT-REH: original, Adapter e Observer</title>
+  <desc id="desc">Gráfico de barras com cinco índices de 0 a 100 para as três versões.</desc>
+  <rect width="100%" height="100%" fill="#f8fafc"/>
+  <text x="460" y="40" text-anchor="middle" font-size="21" font-weight="600" fill="#0f172a">TECHBOOT-REH — original × Adapter × Observer</text>
+  <text x="460" y="66" text-anchor="middle" font-size="13" fill="#64748b">Complexidade ciclomática do método público: 34 (Python) → 30 (Adapter) → 1 (Observer; regras em decide() = 30)</text>
+  <rect x="250" y="88" width="14" height="14" fill="#94a3b8" rx="2"/><text x="272" y="100" font-size="13" fill="#334155">Original (Python)</text>
+  <rect x="410" y="88" width="14" height="14" fill="#0d9488" rx="2"/><text x="432" y="100" font-size="13" fill="#334155">Adapter (TS)</text>
+  <rect x="570" y="88" width="14" height="14" fill="#7c3aed" rx="2"/><text x="592" y="100" font-size="13" fill="#334155">Observer (TS)</text>
+  <line x1="50" y1="400" x2="870" y2="400" stroke="#cbd5e1"/>
+  <text x="140" y="424" text-anchor="middle" font-size="12" fill="#334155">Performance</text>
+  <rect x="88" y="270" width="30" height="130" fill="#94a3b8" rx="3"/>
+  <text x="103" y="264" text-anchor="middle" font-size="11" fill="#475569">50</text>
+  <rect x="124" y="262.2" width="30" height="137.8" fill="#0d9488" rx="3"/>
+  <text x="139" y="256.2" text-anchor="middle" font-size="11" fill="#0f766e">53</text>
+  <rect x="160" y="257" width="30" height="143" fill="#7c3aed" rx="3"/>
+  <text x="175" y="251" text-anchor="middle" font-size="11" fill="#6d28d9">55</text>
+  <text x="305" y="424" text-anchor="middle" font-size="12" fill="#334155">Segurança</text>
+  <rect x="253" y="205" width="30" height="195" fill="#94a3b8" rx="3"/>
+  <text x="268" y="199" text-anchor="middle" font-size="11" fill="#475569">75</text>
+  <rect x="289" y="140" width="30" height="260" fill="#0d9488" rx="3"/>
+  <text x="304" y="134" text-anchor="middle" font-size="11" fill="#0f766e">100</text>
+  <rect x="325" y="140" width="30" height="260" fill="#7c3aed" rx="3"/>
+  <text x="340" y="134" text-anchor="middle" font-size="11" fill="#6d28d9">100</text>
+  <text x="470" y="424" text-anchor="middle" font-size="12" fill="#334155">Controle de resposta</text>
+  <rect x="418" y="176.4" width="30" height="223.6" fill="#94a3b8" rx="3"/>
+  <text x="433" y="170.4" text-anchor="middle" font-size="11" fill="#475569">86</text>
+  <rect x="454" y="176.4" width="30" height="223.6" fill="#0d9488" rx="3"/>
+  <text x="469" y="170.4" text-anchor="middle" font-size="11" fill="#0f766e">86</text>
+  <rect x="490" y="176.4" width="30" height="223.6" fill="#7c3aed" rx="3"/>
+  <text x="505" y="170.4" text-anchor="middle" font-size="11" fill="#6d28d9">86</text>
+  <text x="635" y="424" text-anchor="middle" font-size="12" fill="#334155">Manutenibilidade</text>
+  <rect x="583" y="358.4" width="30" height="41.60000000000002" fill="#94a3b8" rx="3"/>
+  <text x="598" y="352.4" text-anchor="middle" font-size="11" fill="#475569">16</text>
+  <rect x="619" y="348" width="30" height="52" fill="#0d9488" rx="3"/>
+  <text x="634" y="342" text-anchor="middle" font-size="11" fill="#0f766e">20</text>
+  <rect x="655" y="218" width="30" height="182" fill="#7c3aed" rx="3"/>
+  <text x="670" y="212" text-anchor="middle" font-size="11" fill="#6d28d9">70</text>
+  <text x="800" y="424" text-anchor="middle" font-size="12" fill="#334155">Observabilidade</text>
+  <rect x="748" y="400" width="30" height="0" fill="#94a3b8" rx="3"/>
+  <text x="763" y="394" text-anchor="middle" font-size="11" fill="#475569">0</text>
+  <rect x="784" y="400" width="30" height="0" fill="#0d9488" rx="3"/>
+  <text x="799" y="394" text-anchor="middle" font-size="11" fill="#0f766e">0</text>
+  <rect x="820" y="140" width="30" height="260" fill="#7c3aed" rx="3"/>
+  <text x="835" y="134" text-anchor="middle" font-size="11" fill="#6d28d9">100</text>
+  <text x="460" y="470" text-anchor="middle" font-size="11" fill="#64748b">Fonte: docs/comparativo-metricas.json — npm run comparativo</text>
+</svg>
