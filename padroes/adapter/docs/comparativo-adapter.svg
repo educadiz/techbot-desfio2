@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="520" viewBox="0 0 920 520" role="img" aria-labelledby="title desc">
+  <title id="title">Comparativo TECHBOOT-REH original e refatoração Adapter</title>
+  <desc id="desc">Gráfico de barras comparando original Python e Adapter TypeScript.</desc>
+  <rect width="100%" height="100%" fill="#f8fafc"/>
+  <text x="460" y="42" text-anchor="middle" font-family="Segoe UI, system-ui, sans-serif" font-size="22" font-weight="600" fill="#0f172a">TECHBOOT-REH — original × Adapter (TypeScript)</text>
+  <text x="460" y="68" text-anchor="middle" font-family="Segoe UI, system-ui, sans-serif" font-size="13" fill="#64748b">Índices 0–100 · complexidade ciclomática (McCabe) do process: 30 → 27</text>
+  <rect x="620" y="88" width="14" height="14" fill="#94a3b8" rx="2"/>
+  <text x="642" y="100" font-family="Segoe UI, system-ui, sans-serif" font-size="13" fill="#334155">Original (Python)</text>
+  <rect x="760" y="88" width="14" height="14" fill="#0d9488" rx="2"/>
+  <text x="782" y="100" font-family="Segoe UI, system-ui, sans-serif" font-size="13" fill="#334155">Adapter (TS)</text>
+  <line x1="80" y1="400" x2="860" y2="400" stroke="#cbd5e1"/>
+  
+  <text x="175" y="430" text-anchor="middle" font-size="12" fill="#334155">Performance</text>
+  
+  <rect x="140" y="260" width="36" height="140" fill="#94a3b8" rx="3"/>
+  <text x="158" y="252" text-anchor="middle" font-size="11" fill="#475569">50</text>
+  <rect x="182" y="167.60000000000002" width="36" height="232.39999999999998" fill="#0d9488" rx="3"/>
+  <text x="200" y="159.60000000000002" text-anchor="middle" font-size="11" fill="#0f766e">83</text>
+  <text x="355" y="430" text-anchor="middle" font-size="12" fill="#334155">Segurança</text>
+  
+  <rect x="320" y="190" width="36" height="210" fill="#94a3b8" rx="3"/>
+  <text x="338" y="182" text-anchor="middle" font-size="11" fill="#475569">75</text>
+  <rect x="362" y="120" width="36" height="280" fill="#0d9488" rx="3"/>
+  <text x="380" y="112" text-anchor="middle" font-size="11" fill="#0f766e">100</text>
+  <text x="535" y="430" text-anchor="middle" font-size="12" fill="#334155">Controle de resposta</text>
+  <text x="535" y="446" text-anchor="middle" font-size="10" fill="#64748b">(mitiga alucinação)</text>
+  <rect x="500" y="159.20000000000002" width="36" height="240.79999999999998" fill="#94a3b8" rx="3"/>
+  <text x="518" y="151.20000000000002" text-anchor="middle" font-size="11" fill="#475569">86</text>
+  <rect x="542" y="159.20000000000002" width="36" height="240.79999999999998" fill="#0d9488" rx="3"/>
+  <text x="560" y="151.20000000000002" text-anchor="middle" font-size="11" fill="#0f766e">86</text>
+  <text x="715" y="430" text-anchor="middle" font-size="12" fill="#334155">Manutenibilidade</text>
+  
+  <rect x="680" y="321.6" width="36" height="78.39999999999998" fill="#94a3b8" rx="3"/>
+  <text x="698" y="313.6" text-anchor="middle" font-size="11" fill="#475569">28</text>
+  <rect x="722" y="226.4" width="36" height="173.6" fill="#0d9488" rx="3"/>
+  <text x="740" y="218.4" text-anchor="middle" font-size="11" fill="#0f766e">62</text>
+  <text x="460" y="488" text-anchor="middle" font-size="11" fill="#64748b">Fonte: docs/comparativo-metricas.json — npm run comparativo</text>
+</svg>
