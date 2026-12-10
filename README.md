@@ -5,7 +5,7 @@
 # O que precisamos fazer:
 
 ## Aplicar 3 padrões de projeto em Typescript;
-* Strategy -  Eduardo [ ] 
+* Strategy -  Eduardo [x] 
 * Observer - Felipe [x] 
 * Adapter - Alysson [x]
 
