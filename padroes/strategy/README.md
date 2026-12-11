@@ -1,4 +1,4 @@
-# TechBot REH — Strategy em TypeScript ( Eduardo )
+# TechBot REH — Strategy em TypeScript (Eduardo)
 
 Versão didática do TechBot que aplica o padrão **Strategy** para separar as formas de gerar respostas. A comparação usa o motor Python de [melhoria-techbot](https://github.com/arcorreiaa/melhoria-techbot), integrado ao projeto completo [TECHBOOT-REH](https://github.com/arcorreiaa/TECHBOOT-REH).
 
