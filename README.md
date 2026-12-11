@@ -14,7 +14,7 @@
 
 ### Output da imagem:
 
-* Confrontar dados estatisticos de forma ilustrativa. Exemplo - Perfomance, segurança, alucinação nas respostas. [ ]
+* Confrontar dados estatisticos de forma ilustrativa. Exemplo - Perfomance, segurança, alucinação nas respostas. [x]
 
 #### refatorar, aplicar o padrão escolhido e gerar os comparativos;
 
