@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="520" viewBox="0 0 920 520" role="img" aria-labelledby="title desc">
+  <title id="title">TechBot REH: melhoria Python e Strategy</title>
+  <desc id="desc">Indicadores didáticos de 0 a 100 calculados a partir de medições locais e verificações de código; não representam garantias de qualidade.</desc>
+  <rect width="100%" height="100%" fill="#f8fafc"/>
+  <g font-family="Segoe UI, system-ui, sans-serif" fill="#0f172a">
+    <text x="460" y="40" text-anchor="middle" font-size="21" font-weight="600">TECHBOT-REH — melhoria Python × Strategy</text>
+    <text x="460" y="64" text-anchor="middle" font-size="13" fill="#64748b">Indicadores didáticos de 0 a 100; LLM desligada</text>
+    <rect x="300" y="83" width="14" height="14" fill="#94a3b8" rx="2"/>
+    <text x="322" y="95" font-size="13">Melhoria Python</text>
+    <rect x="520" y="83" width="14" height="14" fill="#0d9488" rx="2"/>
+    <text x="542" y="95" font-size="13">Strategy (TS)</text>
+    <line x1="50" y1="375" x2="870" y2="375" stroke="#cbd5e1"/>
+    <rect x="102" y="291.7" width="34" height="83.30000000000001" fill="#94a3b8" rx="3"/>
+      <text x="119" y="282.7" text-anchor="middle" font-size="12" fill="#94a3b8">34</text>
+    <rect x="144" y="129.99999999999997" width="34" height="245.00000000000003" fill="#0d9488" rx="3"/>
+      <text x="161" y="120.99999999999997" text-anchor="middle" font-size="12" fill="#0d9488">100</text>
+    <text x="140" y="399" text-anchor="middle" font-size="12" fill="#334155">Desempenho</text>
+    <text x="140" y="416" text-anchor="middle" font-size="10" fill="#64748b">mediana relativa</text>
+    <rect x="267" y="156.95" width="34" height="218.05" fill="#94a3b8" rx="3"/>
+      <text x="284" y="147.95" text-anchor="middle" font-size="12" fill="#94a3b8">89</text>
+    <rect x="309" y="156.95" width="34" height="218.05" fill="#0d9488" rx="3"/>
+      <text x="326" y="147.95" text-anchor="middle" font-size="12" fill="#0d9488">89</text>
+    <text x="305" y="399" text-anchor="middle" font-size="12" fill="#334155">Segurança</text>
+    <text x="305" y="416" text-anchor="middle" font-size="10" fill="#64748b">casos locais</text>
+    <rect x="432" y="129.99999999999997" width="34" height="245.00000000000003" fill="#94a3b8" rx="3"/>
+      <text x="449" y="120.99999999999997" text-anchor="middle" font-size="12" fill="#94a3b8">100</text>
+    <rect x="474" y="129.99999999999997" width="34" height="245.00000000000003" fill="#0d9488" rx="3"/>
+      <text x="491" y="120.99999999999997" text-anchor="middle" font-size="12" fill="#0d9488">100</text>
+    <text x="470" y="399" text-anchor="middle" font-size="12" fill="#334155">Controle de resposta</text>
+    <text x="470" y="416" text-anchor="middle" font-size="10" fill="#64748b">casos locais</text>
+    <rect x="597" y="281.9" width="34" height="93.10000000000001" fill="#94a3b8" rx="3"/>
+      <text x="614" y="272.9" text-anchor="middle" font-size="12" fill="#94a3b8">38</text>
+    <rect x="639" y="164.29999999999998" width="34" height="210.70000000000002" fill="#0d9488" rx="3"/>
+      <text x="656" y="155.29999999999998" text-anchor="middle" font-size="12" fill="#0d9488">86</text>
+    <text x="635" y="399" text-anchor="middle" font-size="12" fill="#334155">Manutenibilidade</text>
+    <text x="635" y="416" text-anchor="middle" font-size="10" fill="#64748b">complexidade do método</text>
+    <rect x="762" y="375" width="34" height="0" fill="#94a3b8" rx="3"/>
+      <text x="779" y="366" text-anchor="middle" font-size="12" fill="#94a3b8">0</text>
+    <rect x="804" y="375" width="34" height="0" fill="#0d9488" rx="3"/>
+      <text x="821" y="366" text-anchor="middle" font-size="12" fill="#0d9488">0</text>
+    <text x="800" y="399" text-anchor="middle" font-size="12" fill="#334155">Observabilidade</text>
+    <text x="800" y="416" text-anchor="middle" font-size="10" fill="#64748b">nomes de eventos</text>
+    <text x="460" y="453" text-anchor="middle" font-size="11" fill="#64748b">Testes e indicadores limitados; 100 não significa segurança ou precisão garantida.</text>
+    <text x="460" y="472" text-anchor="middle" font-size="11" fill="#64748b">Complexidade não mede toda a manutenção; nomes de eventos não medem toda a observabilidade.</text>
+    <text x="460" y="491" text-anchor="middle" font-size="11" fill="#64748b">Fonte e metodologia: docs/comparativo-metricas.json e README</text>
+  </g>
+</svg>

@@ -24,7 +24,7 @@ Os números abaixo vêm dos arquivos de métricas salvos em cada pasta. **Não s
 | --- | --- | --- |
 | **Adapter** | Mediana de **1,09 ms** no modo de teste, comparada a uma referência histórica Python de **1,82 ms**. | É uma observação local, não uma prova de ganho causado pelo Adapter. A referência Python é fixa no script, não medida novamente. |
 | **Observer** | Medianas de **1,709 ms** sem observadores e **1,641 ms** com três observadores. | A diferença de **−0,068 ms** nessa execução não prova que adicionar observadores acelera o programa. O teste não faz gravação real do arquivo de auditoria. |
-| **Strategy** | Em **10 cenários**, foi mais rápida em **9**; no bloqueio de mensagem, Python marcou **0,012 ms** e Strategy **0,044 ms**. | A comparação foi feita com a melhoria Python integrada ao projeto completo. Tecnologias e buscas diferentes impedem atribuir a diferença ao Strategy. |
+| **Strategy** | Em **10 cenários**, foi mais rápida em **9**; no bloqueio de mensagem, Python marcou **0,005 ms** e Strategy **0,043 ms**. | A comparação foi feita com a melhoria Python integrada ao projeto completo. Tecnologias e buscas diferentes impedem atribuir a diferença ao Strategy. |
 
 As medições foram feitas sem chamada real a serviços de inteligência artificial. Os tempos variam conforme o ambiente e não representam, necessariamente, a experiência completa de uma conversa.
 
@@ -32,23 +32,25 @@ As medições foram feitas sem chamada real a serviços de inteligência artific
 
 - **Adapter:** o material registra **21 testes de roteamento**.
 - **Observer:** o material registra **32 testes**, incluindo os 21 de roteamento e 11 específicos do padrão.
-- **Strategy:** passaram **41 testes**; na comparação com a melhoria Python, as respostas e o estado coincidiram em **10 cenários e 3 conversas**, sem LLM.
+- **Strategy:** passaram **45 testes**; na comparação com a melhoria Python, as respostas e o estado coincidiram em **10 cenários e 3 conversas**, sem LLM.
 
 As quantidades não indicam que uma versão é mais confiável: as suítes testam coisas diferentes. A igualdade observada no Strategy vale apenas para os casos comparados.
 
 ### Segurança, respostas inventadas e manutenção
 
-Os gráficos de Adapter e Observer apresentam índices de 0 a 100, mas eles são **indicadores didáticos**, não medições diretas de segurança ou qualidade:
+Os gráficos apresentam índices de 0 a 100, mas eles são **indicadores didáticos**, não medições diretas de segurança ou qualidade:
 
-- **Segurança:** a nota é baseada em uma lista de itens, como validação e testes sem API real. **100 não significa segurança garantida.**
-- **Controle de resposta:** o índice **86** corresponde a **18 de 21 cenários** classificados como apoiados em dados ou recusa. Não é uma taxa medida de acerto nem de alucinação.
+- **Segurança:** Adapter e Observer usam uma lista de itens, enquanto Strategy usa casos locais executados. **100 não significa segurança garantida.**
+- **Controle de resposta:** o índice **86** de Adapter e Observer corresponde a **18 de 21 cenários** classificados como apoiados em dados ou recusa. O Strategy usa outros casos. Nenhum desses índices é uma taxa geral de acerto ou de alucinação.
 - **Manutenção:** os índices usam fórmulas diferentes em cada gráfico; não devem ser comparados entre si como uma nota universal.
 
 No Observer, a contagem informada para o método público cai para **1**, mas a decisão foi movida para outro método, que continua com complexidade **30**. Isso não significa que as regras ficaram 30 vezes mais simples.
 
+Na avaliação Strategy, foram executados **9 casos de segurança** e **8 de controle de resposta** nas duas versões: ambas atenderam a **8/9** e **8/8**, respectivamente. No caso de segurança restante, uma paráfrase recebeu pedido de esclarecimento, mas não o bloqueio explícito esperado. A LLM estava desligada; não foi testado o comportamento com provedores reais. Os casos e respostas estão registrados nas métricas; os resultados não medem a segurança geral nem a taxa real de alucinação.
+
 ## Gráficos existentes
 
-Os gráficos ajudam a visualizar cada experiência separadamente. No Adapter e no Observer, as barras são índices calculados; no Strategy, as barras são tempos por cenário. **Não compare as alturas das barras entre gráficos diferentes.**
+Os gráficos ajudam a visualizar cada experiência separadamente. Todos usam índices didáticos, mas com fórmulas e referências diferentes. **Não compare as alturas das barras entre gráficos diferentes.**
 
 ### Adapter
 
@@ -60,7 +62,11 @@ Os gráficos ajudam a visualizar cada experiência separadamente. No Adapter e n
 
 ### Strategy
 
-![Gráfico do Strategy: tempo mediano por cenário](strategy/docs/comparativo-strategy.svg)
+![Gráfico do Strategy: indicadores dos cenários comparados](strategy/docs/indicadores-strategy.svg)
+
+No Strategy, o desempenho (**34 × 100**) é relativo à mediana das medianas de dez cenários: **3,174 ms** no Python e **1,0835 ms** no TypeScript. Segurança (**89 × 89**) representa 8/9 casos locais aprovados; controle de resposta (**100 × 100**), 8/8 casos locais, não uma taxa geral de precisão.
+
+A manutenibilidade (**38 × 86**) usa apenas a complexidade do método central, que passou de **31 para 7**; parte das decisões foi movida para outras funções. A observabilidade (**0 × 0**) indica ausência dos cinco nomes de eventos procurados como literais nos módulos do motor, não ausência de toda forma de observação. O [README do Strategy](strategy/README.md) detalha as fórmulas, e o [gráfico de tempos por cenário](strategy/docs/comparativo-strategy.svg) mostra os valores em milissegundos.
 
 **Atenção:** alguns tempos apresentados nos READMEs do Adapter e do Observer são diferentes dos arquivos de métricas e gráficos atualmente salvos. Nesta conclusão foram usados os arquivos de métricas; é recomendável atualizar os materiais juntos antes da apresentação.
 

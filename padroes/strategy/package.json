@@ -10,7 +10,8 @@
     "test:watch": "vitest",
     "demo": "tsx src/cli.ts",
     "web": "tsx src/server.ts",
-    "comparativo": "tsx scripts/comparativo-benchmark.ts"
+    "comparativo": "tsx scripts/comparativo-benchmark.ts",
+    "grafico:indicadores": "tsx scripts/grafico-indicadores.ts"
   },
   "engines": {
     "node": ">=20"

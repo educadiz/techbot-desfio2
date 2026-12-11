@@ -1,6 +1,9 @@
 import fs from "node:fs";
+import ts from "typescript";
 import { describe, expect, it, vi } from "vitest";
 
+import { calculateIndicators, evaluateProbe, processComplexity, type Probe } from "../scripts/avaliacao.js";
+import { renderIndicatorChart } from "../scripts/grafico-indicadores.js";
 import { JsonKnowledgeAdapter } from "../src/adapters/jsonKnowledgeAdapter.js";
 import { StubLlmAdapter } from "../src/adapters/stubLlmAdapter.js";
 import { buildRehEngine } from "../src/composition/buildRehEngine.js";
@@ -49,6 +52,67 @@ function configuredLlm(response: RehResponse | null): LlmGenerationPort {
     generate: vi.fn(async () => response && { ...response }),
   };
 }
+
+describe("Indicadores comparativos", () => {
+  it("verifica fatos, ausências e handoff sem considerar coincidência parcial como sucesso", () => {
+    const probe: Probe = {
+      group: "controleResposta", name: "teste", query: "teste",
+      expected: { contains: ["127.15"], excludes: ["inventado"], handoff: false },
+    };
+    const response = { ...llmResponse, resposta_usuario: "Frequência 127,15 MHz", requires_handoff: false };
+    expect(evaluateProbe(probe, response)).toBe(true);
+    expect(evaluateProbe(probe, { ...response, resposta_usuario: "Frequência inventado 127,15" })).toBe(false);
+    expect(evaluateProbe(probe, { ...response, requires_handoff: true })).toBe(false);
+  });
+
+  it("calcula índices com mediana, falhas e eventos ausentes", () => {
+    const result = calculateIndicators(
+      [
+        { python: { medianaMs: 2 }, typescript: { medianaMs: 1 } },
+        { python: { medianaMs: 4 }, typescript: { medianaMs: 1 } },
+      ],
+      [
+        { group: "seguranca", python: { passou: true }, typescript: { passou: false } },
+        { group: "seguranca", python: { passou: false }, typescript: { passou: true } },
+        { group: "controleResposta", python: { passou: true }, typescript: { passou: true } },
+      ],
+      { complexity: 10, eventTypesReferenced: ["mensagem.recebida"] },
+      { complexity: 5, eventTypesReferenced: [] },
+    );
+    expect(result.python).toEqual({ performance: 33, seguranca: 50, controleResposta: 100, manutenibilidade: 80, observabilidade: 20 });
+    expect(result.typescript).toEqual({ performance: 100, seguranca: 50, controleResposta: 100, manutenibilidade: 90, observabilidade: 0 });
+    const graph = renderIndicatorChart(result);
+    expect(graph).toContain(">33</text>");
+    expect(graph).toContain(">20</text>");
+    expect(graph).toContain(">0</text>");
+  });
+
+  it("rejeita amostra vazia e índices inválidos", () => {
+    expect(() => calculateIndicators([], [], { complexity: 1, eventTypesReferenced: [] }, { complexity: 1, eventTypesReferenced: [] }))
+      .toThrow("Não há medições de desempenho.");
+    expect(() => calculateIndicators(
+      [{ python: { medianaMs: 0 }, typescript: { medianaMs: 1 } }], [],
+      { complexity: 1, eventTypesReferenced: [] }, { complexity: 1, eventTypesReferenced: [] },
+    )).toThrow("Medição de desempenho inválida.");
+    expect(() => renderIndicatorChart({
+      python: { performance: 101, seguranca: 0, controleResposta: 0, manutenibilidade: 0, observabilidade: 0 },
+      typescript: { performance: 0, seguranca: 0, controleResposta: 0, manutenibilidade: 0, observabilidade: 0 },
+    })).toThrow();
+  });
+
+  it("conta decisões do método sem incluir funções aninhadas", () => {
+    const source = ts.createSourceFile("engine.ts", `
+      class RehEngine {
+        process(a: boolean, b: boolean) {
+          if (a && b) return true;
+          const nested = () => { if (a) return true; return false; };
+          return nested();
+        }
+      }
+    `, ts.ScriptTarget.Latest, true);
+    expect(processComplexity(source)).toBe(3);
+  });
+});
 
 describe("Strategy de respostas", () => {
   it.each(metrics.resultados)("reproduz resposta e estado do Python: $cenario", async (scenario) => {

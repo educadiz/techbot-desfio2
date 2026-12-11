@@ -1,3 +1,4 @@
+import ast
 import json
 import os
 import statistics
@@ -25,6 +26,44 @@ class DisabledLlm:
 
     def generate(self, *args, **kwargs):
         raise RuntimeError("A LLM deve permanecer desligada no comparativo")
+
+
+class DecisionCounter(ast.NodeVisitor):
+    def __init__(self):
+        self.count = 1
+
+    def generic_visit(self, node):
+        if isinstance(node, (ast.If, ast.IfExp, ast.For, ast.AsyncFor, ast.While, ast.ExceptHandler)):
+            self.count += 1
+        elif isinstance(node, ast.BoolOp):
+            self.count += len(node.values) - 1
+        super().generic_visit(node)
+
+    def visit_FunctionDef(self, node):
+        pass
+
+    def visit_AsyncFunctionDef(self, node):
+        pass
+
+    def visit_Lambda(self, node):
+        pass
+
+
+def source_metrics(event_types):
+    engine_dir = original / "engine"
+    tree = ast.parse((engine_dir / "reh_engine.py").read_text(encoding="utf-8"))
+    engine_class = next(node for node in tree.body if isinstance(node, ast.ClassDef) and node.name == "RehEngine")
+    process = next(node for node in engine_class.body if isinstance(node, ast.FunctionDef) and node.name == "process")
+    counter = DecisionCounter()
+    for statement in process.body:
+        counter.visit(statement)
+    found = set()
+    for filename in engine_dir.rglob("*.py"):
+        module = ast.parse(filename.read_text(encoding="utf-8"))
+        for node in ast.walk(module):
+            if isinstance(node, ast.Constant) and isinstance(node.value, str) and node.value in event_types:
+                found.add(node.value)
+    return {"complexity": counter.count, "eventTypesReferenced": sorted(found)}
 
 
 engine = processor.RehEngine(knowledge=RehRetriever(), llm=DisabledLlm())
@@ -68,4 +107,14 @@ for conversation in requests["conversations"]:
             },
         })
     conversations.append({"name": conversation["name"], "turns": turns})
-json.dump({"python": sys.version.split()[0], "results": results, "conversations": conversations}, sys.stdout, ensure_ascii=False)
+probes = [
+    {"name": probe["name"], "response": engine.process(probe["query"], ConversationManager(), []).model_dump()}
+    for probe in requests["probes"]
+]
+json.dump({
+    "python": sys.version.split()[0],
+    "results": results,
+    "conversations": conversations,
+    "probes": probes,
+    "sourceMetrics": source_metrics(set(requests["eventTypes"])),
+}, sys.stdout, ensure_ascii=False)

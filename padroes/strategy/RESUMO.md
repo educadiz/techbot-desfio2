@@ -1,6 +1,6 @@
-# TechBot: resumo para apresentar à equipe
+# TechBot: analises, testes e resumo conclusivo
 
-## 1. O que queríamos fazer?
+## 1. Objetivo:
 
 Organizar o TechBot para facilitar futuras mudanças na maneira como ele responde, procurando manter as respostas que já oferecia.
 
@@ -40,9 +40,11 @@ As verificações de segurança continuam acontecendo antes da escolha da respos
 - Uma forma de resposta mal construída ainda pode causar erros.
 - A mudança de organização, sozinha, não garante respostas mais corretas ou seguras.
 
-## 5. O que observamos?
+## 5. O que podemos observar?
 
-Fizemos **10 comparações de perguntas ou situações** e analisamos **3 conversas**, sem usar inteligência artificial externa. Nos casos analisados, as respostas e o andamento das conversas foram iguais.
+Efetuou-se **10 comparações de perguntas ou situações** e forma analisadas **3 conversas**, sem usar inteligência artificial externa. Nos casos analisados, as respostas e o andamento das conversas foram iguais.
+
+Também foram verificadas nove situações de segurança: as duas versões atenderam ao resultado esperado em **oito delas**. Na outra, pediram mais detalhes, mas não apresentaram o aviso de bloqueio esperado. Em oito consultas com respostas esperadas, as duas atenderam aos critérios. Esses testes são limitados e não garantem que todas as respostas sejam corretas ou seguras.
 
 Também medimos o tempo de resposta:
 
@@ -53,14 +55,14 @@ Esses resultados são um sinal positivo, mas **não provam que o Strategy tornou
 
 Os dados do programa são apenas para estudo: não devem ser usados para planejar ou realizar voos. O pedido de atendimento ao controle é simulado; o programa não contata o controle de tráfego aéreo.
 
-## 6. Sugestão de fala
+## 6. Resumo conclusivo:
 
-> “Nosso objetivo foi organizar melhor o TechBot para facilitar mudanças futuras, procurando manter suas respostas. A versão inicial já tinha algumas partes separadas, mas a escolha de como responder ficava concentrada em uma delas.
+> O objetivo foi organizar melhor o TechBot para facilitar mudanças futuras, procurando manter suas respostas. A versão inicial já tinha algumas partes separadas, mas a escolha de como responder ficava concentrada em uma delas.
 >
-> Na nova versão, organizamos as formas de resposta separadamente. Assim, podemos acrescentar outra opção sem precisar mudar a parte central. Essa organização é chamada de Strategy.
+> Na nova versão, organizou-se as formas de resposta separadamente. Assim, podemos acrescentar outra opção sem precisar mudar a parte central. Essa organização é chamada de Strategy.
 >
-> Comparamos dez situações e três conversas, sem usar inteligência artificial externa. Nesses casos, as respostas e o andamento das conversas foram iguais. A nova versão também foi mais rápida em nove situações, mas não podemos dizer que isso aconteceu apenas por causa do Strategy, pois as tecnologias usadas são diferentes.
+> Comparou-se dez situações e três conversas, sem usar inteligência artificial externa. Nesses casos, as respostas e o andamento das conversas foram iguais. A nova versão também foi mais rápida em nove situações, mas não podemos dizer que isso aconteceu apenas por causa do Strategy, pois as tecnologias usadas são diferentes.
 >
-> Nossa principal conclusão é que a nova organização ajuda a preparar o projeto para mudanças futuras, mas acrescenta partes para entender e ainda precisa de mais avaliações.”
+> A principal conclusão é que a nova organização ajuda a preparar o projeto para mudanças futuras, mas acrescenta partes para entender e ainda precisa de mais avaliações.”
 
 O gráfico e os detalhes da comparação estão no [README](README.md).
