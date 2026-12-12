@@ -5,9 +5,10 @@
 # O que precisamos fazer:
 
 ## Aplicar 3 padrões de projeto em Typescript;
-* Strategy -  Eduardo [x] 
-* Observer - Felipe [x] 
-* Adapter - Alysson [x]
+
+* Strategy -  Eduardo [x]
+* Observer - Felipe [x]
+* Adapter - Alysson [x] — entrega final em `padroes/adapter` (hexagonal, SOLID, CI, docs ADR/C4)
 
 
 ## Gerar uma comparação do projeto inicial bruto com o resultado da refatoração e implementação dos padrões com imagem ilustrativa comparando os dois;
