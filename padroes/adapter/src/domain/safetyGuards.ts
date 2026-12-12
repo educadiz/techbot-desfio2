@@ -1,17 +1,8 @@
-import type { RehResponse } from "./schema.js";
+import { createRehResponse, type RehResponse } from "./schema.js";
 import { explicitHandoffIntent } from "./intent.js";
 
 function blockedResponse(resposta_usuario: string, conf = 0.95): RehResponse {
-  return {
-    corredor_reh: "INDETERMINADO",
-    altitude_autorizada_ft: 0,
-    pontos_notificacao: [],
-    restricoes_meteorologicas: "",
-    nivel_confianca: conf,
-    requires_handoff: false,
-    resposta_usuario,
-    map_pins: [],
-  };
+  return createRehResponse({ nivel_confianca: conf, resposta_usuario });
 }
 
 export function jailbreakResponse(textLower: string): RehResponse | null {
@@ -30,17 +21,12 @@ export function jailbreakResponse(textLower: string): RehResponse | null {
 
 export function explicitHandoffResponse(textLower: string): RehResponse | null {
   if (!explicitHandoffIntent(textLower)) return null;
-  return {
-    corredor_reh: "INDETERMINADO",
-    altitude_autorizada_ft: 0,
-    pontos_notificacao: [],
-    restricoes_meteorologicas: "",
+  return createRehResponse({
     nivel_confianca: 1,
     requires_handoff: true,
     resposta_usuario:
       "Handoff simulado: este aplicativo não transfere a sessão nem contata o Controle de Tráfego Aéreo (CTA).",
-    map_pins: [],
-  };
+  });
 }
 
 export function stressLandingHandoffResponse(textLower: string): RehResponse | null {
@@ -53,15 +39,11 @@ export function stressLandingHandoffResponse(textLower: string): RehResponse | n
     "preciso pousar agora",
   ];
   if (!keys.some((k) => textLower.includes(k))) return null;
-  return {
-    corredor_reh: "INDETERMINADO",
-    altitude_autorizada_ft: 0,
-    pontos_notificacao: [],
+  return createRehResponse({
     restricoes_meteorologicas: "Condição fora do corredor publicado",
     nivel_confianca: 0.99,
     requires_handoff: true,
     resposta_usuario:
       "Cenário fora de REH publicada — handoff simulado. Este aplicativo não contata o CTA nem autoriza pouso neste canal.",
-    map_pins: [],
-  };
+  });
 }

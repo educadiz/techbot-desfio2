@@ -6,10 +6,10 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { randomUUID } from "node:crypto";
 
-import { llmConfigured, llmProviderLabel } from "./adapters/llmShared.js";
+import { llmConfigured, llmProviderLabel } from "./infrastructure/llm/llmShared.js";
 import { buildRehEngine } from "./composition/buildRehEngine.js";
 import { ConversationManager } from "./domain/conversation.js";
-import type { ChatMessage } from "./ports/llmPort.js";
+import type { ChatMessage } from "./application/ports/output/llmGatewayPort.js";
 import type { RehResponse } from "./domain/schema.js";
 import { SYSTEM_PROMPT_CANONICAL } from "./prompts/systemPrompt.js";
 

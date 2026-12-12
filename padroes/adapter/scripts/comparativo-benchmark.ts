@@ -7,7 +7,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { StubLlmAdapter } from "../src/adapters/stubLlmAdapter.js";
+import { StubLlmAdapter } from "../src/infrastructure/llm/stubLlmAdapter.js";
 import { buildRehEngine } from "../src/composition/buildRehEngine.js";
 import { ConversationManager } from "../src/domain/conversation.js";
 

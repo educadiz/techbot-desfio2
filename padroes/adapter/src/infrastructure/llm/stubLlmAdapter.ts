@@ -1,5 +1,5 @@
-import type { RehResponse } from "../domain/schema.js";
-import type { LlmGenerationPort } from "../ports/llmPort.js";
+import type { RehResponse } from "../../domain/schema.js";
+import type { LlmGenerationPort } from "../../application/ports/output/llmGatewayPort.js";
 
 /** Adaptador nulo — testes e execução local sem chave de API. */
 export class StubLlmAdapter implements LlmGenerationPort {

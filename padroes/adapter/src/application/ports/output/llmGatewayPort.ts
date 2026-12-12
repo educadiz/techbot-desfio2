@@ -1,4 +1,4 @@
-import type { RehResponse } from "../domain/schema.js";
+import type { RehResponse } from "../../../domain/schema.js";
 
 export interface ChatMessage {
   role: "system" | "user" | "assistant";
@@ -16,3 +16,5 @@ export interface LlmGenerationPort {
     lastTma: string | null;
   }): Promise<RehResponse | null>;
 }
+
+export type LLMGatewayPort = LlmGenerationPort;

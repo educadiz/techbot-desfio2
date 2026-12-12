@@ -1,10 +1,11 @@
 import fs from "node:fs";
 import path from "node:path";
 
-import { DATA_DIR } from "../paths.js";
+import { DATA_DIR } from "../../paths.js";
 import {
   loadAerocopilotHeliports,
   loadRecifeBundle,
+  type HeliportRecord,
 } from "./facilities.js";
 
 export interface RagDocument {
@@ -77,7 +78,7 @@ export function buildRagDocuments(): RagDocument[] {
   }
 
   const recife = loadRecifeBundle();
-  for (const hp of recife.helipontos ?? []) {
+  for (const hp of (recife.helipontos as HeliportRecord[]) ?? []) {
     const r = (hp.rotaer as Record<string, unknown>) ?? {};
     const regChunks: string[] = [];
     for (const key of [
@@ -109,11 +110,11 @@ export function buildRagDocuments(): RagDocument[] {
   }
 
   for (const hp of loadAerocopilotHeliports()) {
-    const pistas = hp.pistas ?? [];
+    const pistas = (hp.pistas as Record<string, unknown>[]) ?? [];
     const plataforma =
       pistas
-        .filter((p) => p.comprimento_m)
-        .map((p) => `${p.designador}: ${p.comprimento_m}m`)
+        .filter((p) => p.comprimento_m != null)
+        .map((p) => `${String(p.designador ?? "?")}: ${p.comprimento_m}m`)
         .join("; ") || "n/d";
     docs.push({
       id: `AC-HP-${hp.icao}`,
@@ -126,7 +127,7 @@ export function buildRagDocuments(): RagDocument[] {
         `AISWEB: ${hp.aisweb_url ?? ""}.`,
         "Fonte: AeroCopilot snapshot Nordeste.",
       ].join(" "),
-      tma: hp.uf ?? "NORDESTE",
+      tma: String(hp.uf ?? "NORDESTE"),
     });
   }
 

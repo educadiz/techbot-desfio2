@@ -19,10 +19,19 @@ export interface CorridorRecord {
   [key: string]: unknown;
 }
 
+export type AerodromeRecord = Record<string, unknown>;
+
+/** Porta de saída para base REH / RAG — sem I/O no domínio. */
 export interface RehKnowledgePort {
   semanticSearch(query: string, topK?: number): RetrievalHit[];
   contextBlock(hits: RetrievalHit[]): string;
   matchCorridorByAlias(text: string): CorridorRecord | null;
   detectTma(text: string): string | null;
   getCorridorById(corridorId: string): CorridorRecord | null;
+  /** IDs de corredor publicados por TMA (ex.: SBSP → Visual Norte/Sul). */
+  getCorridorIdsForTma(tma: string): string[];
+  listCorridores(): CorridorRecord[];
+  getAerodromeByIcao(icao: string): AerodromeRecord | null;
 }
+
+export type KnowledgeGatewayPort = RehKnowledgePort;

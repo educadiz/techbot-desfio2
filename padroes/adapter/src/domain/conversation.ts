@@ -1,5 +1,5 @@
 import { SYSTEM_PROMPT_CANONICAL } from "../prompts/systemPrompt.js";
-import type { ChatMessage } from "../ports/llmPort.js";
+import type { ChatMessage } from "../application/ports/output/llmGatewayPort.js";
 
 export class ConversationManager {
   consecutiveFallbacks = 0;

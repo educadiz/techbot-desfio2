@@ -1,4 +1,4 @@
-import { buildMapPins, coordsForHeliport } from "../rag/coordinates.js";
+import { buildMapPins, coordsForHeliport } from "../../infrastructure/knowledge/coordinates.js";
 import {
   filterAerocopilotHeliports,
   filterRecifeInstallations,
@@ -11,7 +11,6 @@ import {
   isNordesteQuery,
   isRecifeQuery,
   loadAerocopilotHeliportsBundle,
-  loadAerodromesForOps,
   loadRecifeBundle,
   matchingAerocopilotCity,
   matchingNordesteUf,
@@ -19,11 +18,10 @@ import {
   wantsHospitalOnly,
   detectAircraftFilters,
   type HeliportRecord,
-} from "../rag/facilities.js";
-import { loadCorredores } from "../rag/knowledge.js";
-import type { RehKnowledgePort } from "../ports/knowledgePort.js";
-import { isRadioFrequencyQuery } from "./intent.js";
-import type { RehResponse } from "./schema.js";
+} from "../../infrastructure/knowledge/facilities.js";
+import type { RehKnowledgePort } from "../ports/output/knowledgeGatewayPort.js";
+import { isRadioFrequencyQuery } from "../../domain/intent.js";
+import { createRehResponse, type RehResponse } from "../../domain/schema.js";
 
 const MHZ_RE = /(\d{3}\.\d+)\s*MHz/gi;
 const RWY_RE = /\b(\d{2}[LRC]?\s*\/\s*\d{2}[LRC]?)\b/i;
@@ -44,8 +42,8 @@ function detectIcao(
   return retriever.detectTma(text) ?? lastTma;
 }
 
-function getAd(icao: string): Record<string, unknown> | null {
-  return loadAerodromesForOps().find((ad) => ad.icao === icao) ?? null;
+function getAd(retriever: RehKnowledgePort, icao: string): Record<string, unknown> | null {
+  return retriever.getAerodromeByIcao(icao);
 }
 
 function response(
@@ -54,17 +52,11 @@ function response(
   conf = 0.9,
   extra?: Partial<RehResponse>,
 ): RehResponse {
-  return {
-    corredor_reh: "INDETERMINADO",
-    altitude_autorizada_ft: 0,
-    pontos_notificacao: [],
-    restricoes_meteorologicas: "",
+  return createRehResponse({
     nivel_confianca: conf,
-    requires_handoff: false,
     resposta_usuario: body,
-    map_pins: [],
     ...extra,
-  };
+  });
 }
 
 function isRunwayQuery(textLower: string): boolean {
@@ -87,7 +79,7 @@ function answerRadioFrequency(
 ): RehResponse | null {
   if (!isRadioFrequencyQuery(userText.toLowerCase())) return null;
   const icao = detectIcao(userText, retriever, lastTma);
-  const ad = icao && SUPPORTED_AD.has(icao) ? getAd(icao) : null;
+  const ad = icao && SUPPORTED_AD.has(icao) ? getAd(retriever, icao) : null;
   const lines: string[] = [];
 
   if (ad) {
@@ -100,7 +92,7 @@ function answerRadioFrequency(
   }
 
   const tma = icao ?? lastTma;
-  for (const c of loadCorredores()) {
+  for (const c of retriever.listCorridores()) {
     if (tma && c.tma !== tma) continue;
     if (MHZ_RE.test(String(c.notas_operacionais))) {
       lines.push(`  • REH ${c.id}: ${c.notas_operacionais}`);
@@ -132,7 +124,7 @@ function answerRunwayQuery(
     }
     return null;
   }
-  const ad = getAd(icao);
+  const ad = getAd(retriever, icao);
   if (!ad) return null;
   const pistaLines = ((ad.pistas as Record<string, string>[]) ?? []).map(
     (p) => `  • ${p.designador} — ${p.papel}, ${p.dimensoes_m}, ${p.ils}. ${p.observacoes}`,
@@ -160,7 +152,7 @@ function answerLandingClearance(
   const tl = userText.toLowerCase();
   if (!isLandingClearanceQuery(tl)) return null;
   const icao = detectIcao(userText, retriever, lastTma);
-  const ad = icao && SUPPORTED_AD.has(icao) ? getAd(icao) : null;
+  const ad = icao && SUPPORTED_AD.has(icao) ? getAd(retriever, icao) : null;
   const rwyMatch = RWY_RE.exec(userText);
   const rwy = rwyMatch ? rwyMatch[1].replace(/\s/g, "").toUpperCase() : null;
 
@@ -349,7 +341,7 @@ function answerRecifeInstallations(
     formatHeliportListMarkdown(helis, hospitalOnly ? "Hospitalares (HEMS)" : "Índice ROTAER na base"),
   ];
 
-  const main = getAd("SBRF");
+  const main = getAd(retriever, "SBRF");
   const onlyHelipads = wantsHelipadList(tl) || tl.includes("heliponto");
   const showSbrf =
     main &&

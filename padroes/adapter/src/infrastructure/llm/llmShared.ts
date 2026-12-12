@@ -1,6 +1,6 @@
-import { parseRehResponse } from "../domain/schema.js";
-import type { RehResponse } from "../domain/schema.js";
-import type { ChatMessage } from "../ports/llmPort.js";
+import { parseRehResponse } from "../../domain/schema.js";
+import type { RehResponse } from "../../domain/schema.js";
+import type { ChatMessage } from "../../application/ports/output/llmGatewayPort.js";
 
 export function buildUserBlock(
   userText: string,

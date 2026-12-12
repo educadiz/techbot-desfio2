@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { JsonKnowledgeAdapter } from "../src/adapters/jsonKnowledgeAdapter.js";
-import { StubLlmAdapter } from "../src/adapters/stubLlmAdapter.js";
+import { JsonKnowledgeAdapter } from "../src/infrastructure/knowledge/jsonKnowledgeAdapter.js";
+import { StubLlmAdapter } from "../src/infrastructure/llm/stubLlmAdapter.js";
 import { buildRehEngine } from "../src/composition/buildRehEngine.js";
 import { ConversationManager } from "../src/domain/conversation.js";
 

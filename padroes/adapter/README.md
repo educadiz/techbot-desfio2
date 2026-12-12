@@ -71,7 +71,7 @@ npm test
 
 A **complexidade ciclomática (CC)** — ver tabela de siglas — indica quantos caminhos independentes uma função pode executar. Quanto menor no fluxo central, mais simples fica evoluir e testar o motor.
 
-A CC foi calculada com a regra de **McCabe** no baseline [TECHBOOT-REH](https://github.com/arcorreiaa/TECHBOOT-REH) (`engine/processor.py`, `engine/llm_client.py`) e nesta implementação (`src/domain/rehEngine.ts` e adaptadores em `src/adapters/`).
+A CC foi calculada com a regra de **McCabe** no baseline [TECHBOOT-REH](https://github.com/arcorreiaa/TECHBOOT-REH) (`engine/processor.py`, `engine/llm_client.py`) e nesta implementação (`src/application/rehOrchestrator.ts` e adaptadores em `src/infrastructure/`).
 
 ### Situação original
 
@@ -87,7 +87,7 @@ Trocar provedor de LLM ou ajustar o cliente da API costuma exigir alterações n
 
 A versão em TypeScript separa domínio e gateways:
 
-- **`RehEngine.process`** mantém a orquestração REH e depende apenas de **`LlmGenerationPort`** (`isConfigured`, `generate`). **CC ≈ 27**.
+- **`RehOrchestrator`** + estratégias mantêm a orquestração REH e dependem apenas de **`LlmGenerationPort`** (`isConfigured`, `generate`). O fluxo principal foi fatiado em **Strategy** (guards → LLM → roteamento REH).
 - Groq, OpenAI e composição com fallback ficam em **`GroqLlmAdapter`**, **`OpenAiLlmAdapter`** e **`CompositeLlmAdapter`** (`llmShared.ts`). A lógica de API deixa o método `process`.
 - **`JsonKnowledgeAdapter`** implementa **`RehKnowledgePort`**; **`StubLlmAdapter`** (stub — ver glossário) permite testes sem chave de API.
 
@@ -153,12 +153,35 @@ No README do repositório do grupo, a imagem final pode reunir os três padrões
 | Arquitetura | Monólito em `processor.py` | Portas e adaptadores |
 | Testes com IA (LLM) | Chaves reais de API | Stub de LLM (`StubLlmAdapter`) |
 
-## Estrutura
+### Docker (opcional)
+
+```bash
+docker compose up --build
+```
+
+Requer `.env` com chaves opcionais de LLM.
+
+## Arquitetura (Desafio Final — escopo Adapter)
+
+| Camada | Caminho | Papel |
+| --- | --- | --- |
+| Interfaces | `src/server.ts`, `src/cli.ts`, `public/` | Driving adapters (HTTP/CLI) |
+| Aplicação | `src/application/` | `BotRequest`/`BotResponse`, `ProcessMessageUseCase`, **Strategy**, `RehOrchestrator` |
+| Domínio | `src/domain/` | REH, guards, fallbacks, schema Zod |
+| Portas | `src/application/ports/output/` | `LlmGenerationPort`, `RehKnowledgePort`, `EventBusPort` |
+| Infraestrutura | `src/infrastructure/llm`, `src/infrastructure/knowledge` | **Adapter** LLM/knowledge, **Decorator** resiliente, event bus |
+| Composition | `src/composition/buildRehEngine.ts` | Injeção de dependências |
+
+Documentação: `docs/adr/` (3 ADRs) e `docs/architecture/` (C4). Fitness function: `tests/architecture.test.ts`.
+
+**Padrões GoF (com propósito):** Adapter (provedores), Strategy (cadeia de intenções), Decorator (`ResilientLlmDecorator`), Facade (`CompositeLlmAdapter`).
+
+## Estrutura (rápida)
 
 | Caminho                     | Papel                  |
 | --------------------------- | ---------------------- |
-| `src/ports/`                | Contratos              |
-| `src/adapters/`             | Implementações Adapter |
+| `src/application/ports/output/` | Contratos (portas) |
+| `src/infrastructure/`           | Adaptadores concretos |
 | `src/server.ts` + `public/` | Interface web          |
 | `src/cli.ts`                | Demo no terminal       |
 | `data/reh/`                 | Base indexada          |
