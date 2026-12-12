@@ -1,0 +1,1 @@
+export type { RehKnowledgePort as KnowledgeGatewayPort } from "../../../ports/knowledgePort.js";
