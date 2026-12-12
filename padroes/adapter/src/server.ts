@@ -7,18 +7,24 @@ import { fileURLToPath } from "node:url";
 import { randomUUID } from "node:crypto";
 
 import { llmConfigured, llmProviderLabel } from "./infrastructure/llm/llmShared.js";
-import { buildRehEngine } from "./composition/buildRehEngine.js";
+import { buildObservableRehEngine } from "./composition/buildRehEngine.js";
 import { ConversationManager } from "./domain/conversation.js";
 import type { ChatMessage } from "./application/ports/output/llmGatewayPort.js";
 import type { RehResponse } from "./domain/schema.js";
 import { SYSTEM_PROMPT_CANONICAL } from "./prompts/systemPrompt.js";
+import type { StructuredLogger } from "./infrastructure/observability/index.js";
+import { observabilityView } from "./interfaces/http/observabilityController.js";
 
 const RESPONSE_WARNING =
   "Dados didáticos: não use esta resposta para planejamento ou operação de voo.";
 const HANDOFF_WARNING =
   "Handoff simulado: nenhuma transferência foi realizada e o CTA não foi contatado por este aplicativo.";
 
-const engine = buildRehEngine();
+const { engine, observability } = buildObservableRehEngine({
+  auditPath: process.env.AUDIT_LOG_PATH ?? "logs/auditoria.jsonl",
+  logEvents: process.env.LOG_DOMAIN_EVENTS === "1",
+});
+const logger = observability.logger;
 const publicDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../public");
 const port = Number(process.env.PORT ?? 3847);
 
@@ -97,12 +103,13 @@ function sessionMetrics(state: SessionState) {
   };
 }
 
-async function handleChat(body: string) {
+async function handleChat(body: string, traceId: string, reqLog: { sessionId?: string }) {
   const data = JSON.parse(body) as { message?: string; sessionId?: string };
   const message = (data.message ?? "").trim();
   if (!message) throw new Error("Campo message é obrigatório.");
 
   const { id, state } = getOrCreateSession(data.sessionId);
+  reqLog.sessionId = id;
   const metricsBefore = sessionMetrics(state);
 
   if (state.handoff) {
@@ -118,7 +125,10 @@ async function handleChat(body: string) {
   }
 
   state.history.push({ role: "user", content: message });
-  const response = await engine.process(message, state.manager, state.history);
+  const response = await engine.process(message, state.manager, state.history, {
+    sessionId: id,
+    traceId,
+  });
 
   let display = response.resposta_usuario;
   if (response.requires_handoff) {
@@ -142,9 +152,44 @@ async function handleChat(body: string) {
   };
 }
 
+function traceIdFrom(req: http.IncomingMessage): string {
+  const header = req.headers["x-trace-id"];
+  const value = Array.isArray(header) ? header[0] : header;
+  return value && /^[\w-]{1,64}$/.test(value) ? value : randomUUID();
+}
+
+function logRequest(
+  log: StructuredLogger,
+  req: http.IncomingMessage,
+  res: http.ServerResponse,
+  startedAt: number,
+  sessionId?: string,
+): void {
+  const path = new URL(req.url ?? "/", "http://localhost").pathname;
+  if (!path.startsWith("/api/")) return;
+  log.info("http request", {
+    session_id: sessionId,
+    method: req.method,
+    path,
+    status: res.statusCode,
+    duration_ms: Date.now() - startedAt,
+  });
+}
+
 const server = http.createServer(async (req, res) => {
+  const startedAt = Date.now();
+  const traceId = traceIdFrom(req);
+  const reqLog: { sessionId?: string } = {};
+  const log = logger.child({ trace_id: traceId });
+  res.setHeader("X-Trace-Id", traceId);
+  res.on("finish", () => logRequest(log, req, res, startedAt, reqLog.sessionId));
   try {
     const url = new URL(req.url ?? "/", `http://${req.headers.host ?? "localhost"}`);
+
+    if (req.method === "GET" && url.pathname === "/api/observabilidade") {
+      json(res, 200, observabilityView(observability.metrics, observability.handoffAlerts));
+      return;
+    }
 
     if (req.method === "GET" && url.pathname === "/api/health") {
       json(res, 200, {
@@ -161,9 +206,10 @@ const server = http.createServer(async (req, res) => {
     if (req.method === "POST" && url.pathname === "/api/chat") {
       const body = await readBody(req);
       try {
-        json(res, 200, await handleChat(body));
+        json(res, 200, await handleChat(body, traceId, reqLog));
       } catch (err) {
         const msg = err instanceof Error ? err.message : "Erro ao processar mensagem.";
+        log.warn("chat rejeitado", { session_id: reqLog.sessionId, erro: msg });
         json(res, 400, { error: msg });
       }
       return;
@@ -183,14 +229,17 @@ const server = http.createServer(async (req, res) => {
 
     res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
     res.end("Not found");
-  } catch {
-    json(res, 500, { error: "Erro interno do servidor." });
+  } catch (err) {
+    log.error("erro interno", { erro: err instanceof Error ? err.message : String(err) });
+    json(res, 500, { error: "Erro interno do servidor.", traceId });
   }
 });
 
 server.listen(port, () => {
+  logger.info("servidor iniciado", { port, llm: llmProviderLabel() });
   console.log("REH Assistant — ENGSW01");
   console.log(`  Web:  http://localhost:${port}`);
   console.log(`  LLM:  ${llmProviderLabel()}`);
+  console.log(`  Obs:  http://localhost:${port}/api/observabilidade`);
   console.log('  CLI:  npm run demo -- "sua pergunta"');
 });
