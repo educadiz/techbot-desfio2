@@ -8,7 +8,7 @@
 
 * Strategy -  Eduardo [] 
 * Observer - Felipe []
-* Adapter - Alysson [x]
+* Adapter - Alysson [x] — entrega final em `padroes/adapter` (hexagonal, SOLID, CI, docs ADR/C4)
 
 ## Gerar uma comparação do projeto inicial bruto com o resultado da refatoração e implementação dos padrões com imagem ilustrativa comparando os dois;
 
