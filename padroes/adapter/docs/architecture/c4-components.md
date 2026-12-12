@@ -4,6 +4,7 @@
 flowchart TB
   subgraph Driving
     API[server.ts /api/chat]
+    OBSAPI[GET /api/observabilidade]
   end
   subgraph Application
     UC[ProcessMessageUseCase]
@@ -23,6 +24,12 @@ flowchart TB
     JSON[JsonKnowledgeAdapter]
     MEM[InMemoryEventBus]
   end
+  subgraph Observability["Observers (infrastructure/observability)"]
+    MET[MetricsObserver]
+    AUD[AuditLogObserver JSONL]
+    HO[HandoffAlertObserver]
+    LOG[StructuredLogger JSON]
+  end
   API --> UC
   UC --> ORCH
   ORCH --> S1 --> S2 --> S3
@@ -33,6 +40,13 @@ flowchart TB
   LLMP --> OAI
   KNOW --> JSON
   BUS --> MEM
+  MEM --> MET
+  MEM --> AUD
+  MEM --> HO
+  HO --> LOG
+  API --> LOG
+  OBSAPI --> MET
+  OBSAPI --> HO
 ```
 
-**Padrões GoF evidenciados:** Adapter (LLM/knowledge), Strategy (intenções), Decorator (resiliência), Facade (`CompositeLlmAdapter`).
+**Padrões GoF evidenciados:** Adapter (LLM/knowledge), Strategy (intenções), Decorator (resiliência), Facade (`CompositeLlmAdapter`), Observer (observadores do `EventBusPort`).

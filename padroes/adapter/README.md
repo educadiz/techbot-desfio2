@@ -165,16 +165,33 @@ Requer `.env` com chaves opcionais de LLM.
 
 | Camada | Caminho | Papel |
 | --- | --- | --- |
-| Interfaces | `src/server.ts`, `src/cli.ts`, `public/` | Driving adapters (HTTP/CLI) |
+| Interfaces | `src/server.ts`, `src/cli.ts`, `src/interfaces/http/`, `public/` | Driving adapters (HTTP/CLI) |
 | Aplicação | `src/application/` | `BotRequest`/`BotResponse`, `ProcessMessageUseCase`, **Strategy**, `RehOrchestrator` |
 | Domínio | `src/domain/` | REH, guards, fallbacks, schema Zod |
 | Portas | `src/application/ports/output/` | `LlmGenerationPort`, `RehKnowledgePort`, `EventBusPort` |
-| Infraestrutura | `src/infrastructure/llm`, `src/infrastructure/knowledge` | **Adapter** LLM/knowledge, **Decorator** resiliente, event bus |
+| Infraestrutura | `src/infrastructure/llm`, `src/infrastructure/knowledge`, `src/infrastructure/messaging`, `src/infrastructure/observability` | **Adapter** LLM/knowledge, **Decorator** resiliente, event bus, **Observer** de observabilidade |
 | Composition | `src/composition/buildRehEngine.ts` | Injeção de dependências |
 
-Documentação: `docs/adr/` (3 ADRs) e `docs/architecture/` (C4). Fitness function: `tests/architecture.test.ts`.
+Documentação: `docs/adr/` (4 ADRs) e `docs/architecture/` (C4). Fitness function: `tests/architecture.test.ts`.
 
-**Padrões GoF (com propósito):** Adapter (provedores), Strategy (cadeia de intenções), Decorator (`ResilientLlmDecorator`), Facade (`CompositeLlmAdapter`).
+**Padrões GoF (com propósito):** Adapter (provedores), Strategy (cadeia de intenções), Decorator (`ResilientLlmDecorator`), Facade (`CompositeLlmAdapter`), Observer (métricas, auditoria e alerta de handoff).
+
+## Observabilidade (Desafio Final — Felipe)
+
+Detalhes e decisões no [ADR-004](docs/adr/004-observabilidade.md).
+
+- **Eventos de domínio:** `InteractionCompleted`, `HandoffRequested` e `LlmFallbackUsed`, todos com `sessionId` e `traceId`, publicados pelo `ProcessMessageUseCase` no `EventBusPort`.
+- **Observadores** (`src/infrastructure/observability/`): `MetricsObserver`, `AuditLogObserver` (JSONL em `AUDIT_LOG_PATH`, padrão `logs/auditoria.jsonl`) e `HandoffAlertObserver`, ligados em `buildObservableRehEngine`.
+- **Logs estruturados:** uma linha JSON por requisição de `/api/*`, com `trace_id`, `session_id`, `status` e `duration_ms`. Envie `X-Trace-Id` para correlacionar; o servidor devolve o mesmo cabeçalho.
+- **Métricas:** `GET /api/observabilidade`.
+
+```bash
+curl -s -X POST localhost:3847/api/chat -H 'content-type: application/json' \
+  -H 'x-trace-id: demo-123' -d '{"message":"quero falar com o CTA"}' > /dev/null
+curl -s localhost:3847/api/observabilidade
+```
+
+Testes: `tests/observability.test.ts`.
 
 ## Estrutura (rápida)
 
@@ -186,7 +203,10 @@ Documentação: `docs/adr/` (3 ADRs) e `docs/architecture/` (C4). Fitness functi
 | `src/cli.ts`                | Demo no terminal       |
 | `data/reh/`                 | Base indexada          |
 | `tests/routing.test.ts`     | Roteamento             |
+| `tests/observability.test.ts` | Observadores, logs e métricas |
 
 ## Responsável
 
 **Adapter — Alysson Correia** ([@arcorreiaa](https://github.com/arcorreiaa))
+
+**Observabilidade — Luís Felipe** ([@lip3bit](https://github.com/lip3bit))
