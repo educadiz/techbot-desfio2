@@ -1,0 +1,9 @@
+services:
+  reh-assistant:
+    build: .
+    ports:
+      - "3847:3847"
+    env_file:
+      - .env
+    environment:
+      PORT: "3847"
