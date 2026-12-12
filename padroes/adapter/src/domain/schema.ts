@@ -16,6 +16,25 @@ export const RehResponseSchema = z.object({
 
 export type RehResponse = z.infer<typeof RehResponseSchema>;
 
+const REH_RESPONSE_DEFAULTS: RehResponse = {
+  corredor_reh: "INDETERMINADO",
+  altitude_autorizada_ft: 0,
+  pontos_notificacao: [],
+  restricoes_meteorologicas: "",
+  nivel_confianca: 0,
+  requires_handoff: false,
+  resposta_usuario: "",
+  map_label: "",
+  map_pins: [],
+};
+
+/** Monta resposta REH válida para o TypeScript e para o validador Zod. */
+export function createRehResponse(
+  partial: Partial<RehResponse> & Pick<RehResponse, "resposta_usuario">,
+): RehResponse {
+  return RehResponseSchema.parse({ ...REH_RESPONSE_DEFAULTS, ...partial });
+}
+
 export function parseRehResponse(data: unknown): RehResponse | null {
   const result = RehResponseSchema.safeParse(data);
   return result.success ? result.data : null;

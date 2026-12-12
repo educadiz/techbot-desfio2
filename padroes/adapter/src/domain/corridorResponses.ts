@@ -1,6 +1,6 @@
 import type { CorridorRecord, RehKnowledgePort, RetrievalHit } from "../ports/knowledgePort.js";
 import { CORREDOR_MENU } from "../rag/knowledge.js";
-import type { RehResponse } from "./schema.js";
+import { createRehResponse, type RehResponse } from "./schema.js";
 
 export function responseFromCorridor(
   corridor: CorridorRecord,
@@ -25,16 +25,14 @@ export function responseFromCorridor(
   }
 
   const conf = Math.min(0.98, 0.65 + ragScore + 0.15);
-  return {
+  return createRehResponse({
     corredor_reh: corridor.id,
     altitude_autorizada_ft: alt,
     pontos_notificacao: [...corridor.pontos_notificacao],
     restricoes_meteorologicas: rest,
     nivel_confianca: Math.round(conf * 100) / 100,
-    requires_handoff: false,
     resposta_usuario: resp,
-    map_pins: [],
-  };
+  });
 }
 
 export function weatherWithoutCorridor(
@@ -50,14 +48,9 @@ export function weatherWithoutCorridor(
     if (c) lines.push(`${c.id}: ${c.restricoes_meteorologicas}`);
   }
   const ctx = lines.length ? lines.join("\n") : hits[0]?.text ?? "";
-  return {
-    corredor_reh: "INDETERMINADO",
-    altitude_autorizada_ft: 0,
-    pontos_notificacao: [],
+  return createRehResponse({
     restricoes_meteorologicas: ctx.slice(0, 500),
     nivel_confianca: Math.round(Math.min(0.75, 0.5 + ragScore) * 100) / 100,
-    requires_handoff: false,
     resposta_usuario: `Meteorologia TMA ${tma} (somente base indexada):\n${ctx}\nInforme o corredor para amarrar altitude e waypoints.`,
-    map_pins: [],
-  };
+  });
 }

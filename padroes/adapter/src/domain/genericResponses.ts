@@ -1,5 +1,5 @@
 import { normalizeText } from "./intent.js";
-import type { RehResponse } from "./schema.js";
+import { createRehResponse, type RehResponse } from "./schema.js";
 
 const PERSONA = "Comandante Gabriel Medeiros — REH-Assistant";
 
@@ -13,16 +13,10 @@ const THANKS_RE = /(obrigad|valeu|agradeço|agradeco|brigad)/;
 const BYE_RE = /(tchau|ate logo|até logo|ate mais|até mais|flw|falou)/;
 
 function neutralJson(resposta: string, conf = 0.72): RehResponse {
-  return {
-    corredor_reh: "INDETERMINADO",
-    altitude_autorizada_ft: 0,
-    pontos_notificacao: [],
-    restricoes_meteorologicas: "",
+  return createRehResponse({
     nivel_confianca: conf,
-    requires_handoff: false,
     resposta_usuario: resposta,
-    map_pins: [],
-  };
+  });
 }
 
 function trySimpleMath(text: string): string | null {

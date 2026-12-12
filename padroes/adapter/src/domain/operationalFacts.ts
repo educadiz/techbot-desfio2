@@ -23,7 +23,7 @@ import {
 import { loadCorredores } from "../rag/knowledge.js";
 import type { RehKnowledgePort } from "../ports/knowledgePort.js";
 import { isRadioFrequencyQuery } from "./intent.js";
-import type { RehResponse } from "./schema.js";
+import { createRehResponse, type RehResponse } from "./schema.js";
 
 const MHZ_RE = /(\d{3}\.\d+)\s*MHz/gi;
 const RWY_RE = /\b(\d{2}[LRC]?\s*\/\s*\d{2}[LRC]?)\b/i;
@@ -54,17 +54,11 @@ function response(
   conf = 0.9,
   extra?: Partial<RehResponse>,
 ): RehResponse {
-  return {
-    corredor_reh: "INDETERMINADO",
-    altitude_autorizada_ft: 0,
-    pontos_notificacao: [],
-    restricoes_meteorologicas: "",
+  return createRehResponse({
     nivel_confianca: conf,
-    requires_handoff: false,
     resposta_usuario: body,
-    map_pins: [],
     ...extra,
-  };
+  });
 }
 
 function isRunwayQuery(textLower: string): boolean {
