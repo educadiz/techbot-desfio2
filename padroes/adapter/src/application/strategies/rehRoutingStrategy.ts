@@ -72,7 +72,10 @@ export class RehRoutingStrategy implements IntentHandlerStrategy {
     ctx.manager.consecutiveFallbacks += 1;
     if (ctx.manager.consecutiveFallbacks === 1) return fallbackL1();
     if (ctx.manager.consecutiveFallbacks === 2) {
-      return fallbackL2(ctx.manager.lastTma ?? "SBSP");
+      return fallbackL2(
+        ctx.manager.lastTma ?? "SBSP",
+        ctx.knowledge.getCorridorIdsForTma(ctx.manager.lastTma ?? "SBSP"),
+      );
     }
 
     ctx.manager.handoffActive = true;

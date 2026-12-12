@@ -1,5 +1,5 @@
 import { explicitHandoffIntent, isLlmGenericSuccess } from "../../domain/intent.js";
-import type { LlmGenerationPort } from "../../ports/llmPort.js";
+import type { LlmGenerationPort } from "../../application/ports/output/llmGatewayPort.js";
 import type { IntentHandlerStrategy } from "./intentHandlerStrategy.js";
 import type { ProcessingContext } from "./processingContext.js";
 

@@ -1,10 +1,10 @@
-import { JsonKnowledgeAdapter } from "../adapters/jsonKnowledgeAdapter.js";
+import { JsonKnowledgeAdapter } from "../infrastructure/knowledge/jsonKnowledgeAdapter.js";
 import { RehEngine } from "../application/rehEngine.js";
 import { CompositeLlmAdapter, ResilientLlmDecorator } from "../infrastructure/llm/index.js";
 import { InMemoryEventBus } from "../infrastructure/messaging/inMemoryEventBus.js";
 import type { EventBusPort } from "../application/ports/output/eventBusPort.js";
-import type { LlmGenerationPort } from "../ports/llmPort.js";
-import type { RehKnowledgePort } from "../ports/knowledgePort.js";
+import type { LlmGenerationPort } from "../application/ports/output/llmGatewayPort.js";
+import type { RehKnowledgePort } from "../application/ports/output/knowledgeGatewayPort.js";
 
 export interface BuildOptions {
   knowledge?: RehKnowledgePort;

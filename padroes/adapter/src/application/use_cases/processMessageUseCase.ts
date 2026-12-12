@@ -1,7 +1,7 @@
 import type { ConversationManager } from "../../domain/conversation.js";
-import type { ChatMessage } from "../../ports/llmPort.js";
-import type { RehKnowledgePort } from "../../ports/knowledgePort.js";
-import type { LlmGenerationPort } from "../../ports/llmPort.js";
+import type { ChatMessage } from "../../application/ports/output/llmGatewayPort.js";
+import type { RehKnowledgePort } from "../../application/ports/output/knowledgeGatewayPort.js";
+import type { LlmGenerationPort } from "../../application/ports/output/llmGatewayPort.js";
 import type { EventBusPort, InteractionCompletedEvent } from "../ports/output/eventBusPort.js";
 import { toBotResponse, type BotRequest, type BotResponse } from "../dto/botMessages.js";
 import { RehOrchestrator } from "../rehOrchestrator.js";

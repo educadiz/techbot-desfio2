@@ -1,4 +1,3 @@
-import { CORREDOR_MENU } from "../rag/knowledge.js";
 import { createRehResponse, type RehResponse } from "./schema.js";
 
 export function fallbackL1(): RehResponse {
@@ -9,8 +8,8 @@ export function fallbackL1(): RehResponse {
   });
 }
 
-export function fallbackL2(tmaMenu: string): RehResponse {
-  const ids = CORREDOR_MENU[tmaMenu] ?? CORREDOR_MENU.SBSP;
+export function fallbackL2(tmaMenu: string, corridorIds: string[]): RehResponse {
+  const ids = corridorIds.length ? corridorIds : ["REH-SP-VISUAL-NORTE", "REH-SP-VISUAL-SUL"];
   const menu = ids.map((cid) => `  • ${cid}`).join("\n");
   return createRehResponse({
     nivel_confianca: 0.35,

@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-import { DATA_DIR } from "../paths.js";
+import { DATA_DIR } from "../../paths.js";
 import {
   loadAerocopilotHeliports,
   loadRecifeBundle,

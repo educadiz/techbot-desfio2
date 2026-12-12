@@ -1,7 +1,7 @@
 import type { ConversationManager } from "../domain/conversation.js";
 import type { RehResponse } from "../domain/schema.js";
-import type { ChatMessage, LlmGenerationPort } from "../ports/llmPort.js";
-import type { RehKnowledgePort } from "../ports/knowledgePort.js";
+import type { ChatMessage, LlmGenerationPort } from "../application/ports/output/llmGatewayPort.js";
+import type { RehKnowledgePort } from "../application/ports/output/knowledgeGatewayPort.js";
 import type { EventBusPort } from "./ports/output/eventBusPort.js";
 import { ProcessMessageUseCase } from "./use_cases/processMessageUseCase.js";
 

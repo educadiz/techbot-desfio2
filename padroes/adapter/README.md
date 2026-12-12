@@ -71,7 +71,7 @@ npm test
 
 A **complexidade ciclomática (CC)** — ver tabela de siglas — indica quantos caminhos independentes uma função pode executar. Quanto menor no fluxo central, mais simples fica evoluir e testar o motor.
 
-A CC foi calculada com a regra de **McCabe** no baseline [TECHBOOT-REH](https://github.com/arcorreiaa/TECHBOOT-REH) (`engine/processor.py`, `engine/llm_client.py`) e nesta implementação (`src/application/rehOrchestrator.ts` e adaptadores em `src/adapters/`).
+A CC foi calculada com a regra de **McCabe** no baseline [TECHBOOT-REH](https://github.com/arcorreiaa/TECHBOOT-REH) (`engine/processor.py`, `engine/llm_client.py`) e nesta implementação (`src/application/rehOrchestrator.ts` e adaptadores em `src/infrastructure/`).
 
 ### Situação original
 
@@ -168,8 +168,8 @@ Requer `.env` com chaves opcionais de LLM.
 | Interfaces | `src/server.ts`, `src/cli.ts`, `public/` | Driving adapters (HTTP/CLI) |
 | Aplicação | `src/application/` | `BotRequest`/`BotResponse`, `ProcessMessageUseCase`, **Strategy**, `RehOrchestrator` |
 | Domínio | `src/domain/` | REH, guards, fallbacks, schema Zod |
-| Portas | `src/ports/`, `application/ports/` | `LlmGenerationPort`, `RehKnowledgePort`, `EventBusPort` |
-| Infraestrutura | `src/adapters/`, `src/infrastructure/` | **Adapter** LLM/knowledge, **Decorator** resiliente, event bus |
+| Portas | `src/application/ports/output/` | `LlmGenerationPort`, `RehKnowledgePort`, `EventBusPort` |
+| Infraestrutura | `src/infrastructure/llm`, `src/infrastructure/knowledge` | **Adapter** LLM/knowledge, **Decorator** resiliente, event bus |
 | Composition | `src/composition/buildRehEngine.ts` | Injeção de dependências |
 
 Documentação: `docs/adr/` (3 ADRs) e `docs/architecture/` (C4). Fitness function: `tests/architecture.test.ts`.
@@ -180,8 +180,8 @@ Documentação: `docs/adr/` (3 ADRs) e `docs/architecture/` (C4). Fitness functi
 
 | Caminho                     | Papel                  |
 | --------------------------- | ---------------------- |
-| `src/ports/`                | Contratos              |
-| `src/adapters/`             | Implementações Adapter |
+| `src/application/ports/output/` | Contratos (portas) |
+| `src/infrastructure/`           | Adaptadores concretos |
 | `src/server.ts` + `public/` | Interface web          |
 | `src/cli.ts`                | Demo no terminal       |
 | `data/reh/`                 | Base indexada          |

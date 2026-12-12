@@ -1,7 +1,7 @@
 import type { ConversationManager } from "../../domain/conversation.js";
-import type { ChatMessage } from "../../ports/llmPort.js";
-import type { RehKnowledgePort, RetrievalHit } from "../../ports/knowledgePort.js";
-import type { CorridorRecord } from "../../ports/knowledgePort.js";
+import type { ChatMessage } from "../../application/ports/output/llmGatewayPort.js";
+import type { RehKnowledgePort, RetrievalHit } from "../../application/ports/output/knowledgeGatewayPort.js";
+import type { CorridorRecord } from "../../application/ports/output/knowledgeGatewayPort.js";
 
 export class ProcessingContext {
   readonly userText: string;

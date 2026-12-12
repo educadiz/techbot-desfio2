@@ -2,13 +2,14 @@ import {
   buildRagDocuments,
   loadCorredores,
   type RagDocument,
-} from "../rag/knowledge.js";
-import { TfidfIndex } from "../rag/tfidf.js";
+} from "./knowledge.js";
+import { TfidfIndex } from "./tfidf.js";
 import type {
   CorridorRecord,
   RehKnowledgePort,
   RetrievalHit,
-} from "../ports/knowledgePort.js";
+} from "../../application/ports/output/knowledgeGatewayPort.js";
+import { loadAerodromesForOps } from "./facilities.js";
 
 /**
  * Adaptador: JSON + TF-IDF local → contrato RehKnowledgePort.
@@ -18,13 +19,20 @@ export class JsonKnowledgeAdapter implements RehKnowledgePort {
   private readonly docs: RagDocument[];
   private readonly index: TfidfIndex;
   private readonly corredores: Map<string, CorridorRecord>;
+  private readonly corridorMenu: Map<string, string[]>;
 
   constructor() {
     this.docs = buildRagDocuments();
     this.index = new TfidfIndex(this.docs.map((d) => d.text));
     this.corredores = new Map();
+    this.corridorMenu = new Map();
     for (const c of loadCorredores()) {
-      this.corredores.set(String(c.id), c as CorridorRecord);
+      const id = String(c.id);
+      const tma = String(c.tma);
+      this.corredores.set(id, c as CorridorRecord);
+      const menu = this.corridorMenu.get(tma) ?? [];
+      menu.push(id);
+      this.corridorMenu.set(tma, menu);
     }
   }
 
@@ -55,7 +63,7 @@ export class JsonKnowledgeAdapter implements RehKnowledgePort {
 
   matchCorridorByAlias(text: string): CorridorRecord | null {
     const t = text.toLowerCase();
-    for (const c of loadCorredores()) {
+    for (const c of this.corredores.values()) {
       const id = String(c.id).toLowerCase();
       const nome = String(c.nome_curto).toLowerCase();
       if (t.includes(id) || t.includes(nome)) return c as CorridorRecord;
@@ -86,5 +94,17 @@ export class JsonKnowledgeAdapter implements RehKnowledgePort {
 
   getCorridorById(corridorId: string): CorridorRecord | null {
     return this.corredores.get(corridorId) ?? null;
+  }
+
+  getCorridorIdsForTma(tma: string): string[] {
+    return this.corridorMenu.get(tma) ?? this.corridorMenu.get("SBSP") ?? [];
+  }
+
+  listCorridores(): CorridorRecord[] {
+    return [...this.corredores.values()];
+  }
+
+  getAerodromeByIcao(icao: string) {
+    return loadAerodromesForOps().find((ad) => ad.icao === icao) ?? null;
   }
 }

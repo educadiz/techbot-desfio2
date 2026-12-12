@@ -2,7 +2,7 @@ import "dotenv/config";
 
 import { buildRehEngine } from "./composition/buildRehEngine.js";
 import { ConversationManager } from "./domain/conversation.js";
-import { llmProviderLabel } from "./adapters/llmShared.js";
+import { llmProviderLabel } from "./infrastructure/llm/llmShared.js";
 
 async function main(): Promise<void> {
   const question = process.argv.slice(2).join(" ").trim();

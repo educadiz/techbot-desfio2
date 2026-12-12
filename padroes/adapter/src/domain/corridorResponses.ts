@@ -1,5 +1,4 @@
-import type { CorridorRecord, RehKnowledgePort, RetrievalHit } from "../ports/knowledgePort.js";
-import { CORREDOR_MENU } from "../rag/knowledge.js";
+import type { CorridorRecord, RehKnowledgePort, RetrievalHit } from "../application/ports/output/knowledgeGatewayPort.js";
 import { createRehResponse, type RehResponse } from "./schema.js";
 
 export function responseFromCorridor(
@@ -41,7 +40,7 @@ export function weatherWithoutCorridor(
   hits: RetrievalHit[],
   ragScore: number,
 ): RehResponse {
-  const ids = CORREDOR_MENU[tma] ?? [];
+  const ids = knowledge.getCorridorIdsForTma(tma);
   const lines: string[] = [];
   for (const cid of ids) {
     const c = knowledge.getCorridorById(cid);

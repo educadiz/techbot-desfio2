@@ -14,8 +14,9 @@ Adotar **Arquitetura Hexagonal** em TypeScript:
 
 - **Domínio** (`src/domain/`): regras REH, validação Zod, guards e respostas determinísticas.
 - **Aplicação** (`src/application/`): DTOs (`BotRequest`/`BotResponse`), casos de uso, **Strategy** de intenções e orquestrador.
-- **Portas** (`src/ports/` + `application/ports/`): contratos de LLM e conhecimento.
-- **Infraestrutura** (`src/infrastructure/`, `src/adapters/`): adaptadores concretos e messaging.
+- **Portas** (`src/application/ports/output/`): contratos de LLM, conhecimento e eventos.
+- **Infraestrutura** (`src/infrastructure/llm`, `src/infrastructure/knowledge`, messaging): adaptadores concretos e leitura de `data/`.
+- **Domínio** sem I/O: corredores/aeródromos expostos via `RehKnowledgePort`; fatos operacionais em `application/services/`.
 - **Interfaces** (`src/server.ts`, `src/cli.ts`, `public/`): driving adapters HTTP/CLI.
 
 A **composition root** fica em `src/composition/buildRehEngine.ts`.

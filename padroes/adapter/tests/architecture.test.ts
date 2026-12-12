@@ -9,7 +9,9 @@ const FORBIDDEN_IN_DOMAIN = [
   /from\s+["']groq-sdk/,
   /from\s+["']openai/,
   /from\s+["'].*\/infrastructure\//,
-  /from\s+["'].*\/application\//,
+  /from\s+["'].*\/rag\//,
+  /from\s+["']node:fs/,
+  /from\s+["'].*\/application\/(?!ports\/output)/,
 ];
 
 function listTsFiles(dir: string): string[] {
@@ -23,7 +25,7 @@ function listTsFiles(dir: string): string[] {
 }
 
 describe("fitness functions — domínio isolado", () => {
-  it("domain/ não importa adapters, SDKs de IA nem infrastructure", () => {
+  it("domain/ não importa I/O, rag, adapters nem infrastructure", () => {
     const violations: string[] = [];
     for (const file of listTsFiles(DOMAIN_DIR)) {
       const content = fs.readFileSync(file, "utf-8");

@@ -1,4 +1,4 @@
-import type { RetrievalHit } from "../ports/knowledgePort.js";
+import type { RetrievalHit } from "../application/ports/output/knowledgeGatewayPort.js";
 
 const REH_SIGNALS = [
   "reh", "corredor", "rota", "waypoint", "altitude", "notifica", "notificação", "notificacao",

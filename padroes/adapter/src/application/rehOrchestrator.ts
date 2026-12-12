@@ -1,8 +1,8 @@
 import type { ConversationManager } from "../domain/conversation.js";
 import type { RehResponse } from "../domain/schema.js";
-import type { ChatMessage } from "../ports/llmPort.js";
-import type { RehKnowledgePort } from "../ports/knowledgePort.js";
-import type { LlmGenerationPort } from "../ports/llmPort.js";
+import type { ChatMessage } from "../application/ports/output/llmGatewayPort.js";
+import type { RehKnowledgePort } from "../application/ports/output/knowledgeGatewayPort.js";
+import type { LlmGenerationPort } from "../application/ports/output/llmGatewayPort.js";
 import { GenerativeAIStrategy } from "./strategies/generativeAiStrategy.js";
 import type { IntentHandlerStrategy } from "./strategies/intentHandlerStrategy.js";
 import { ProcessingContext } from "./strategies/processingContext.js";

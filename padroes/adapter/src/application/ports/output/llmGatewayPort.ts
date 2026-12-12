@@ -1,8 +1,20 @@
-/**
- * Porta de saída para provedores de IA (Dependency Inversion).
- * Implementada pelos Driven Adapters em `src/adapters/` e `src/infrastructure/llm/`.
- */
-export type {
-  ChatMessage,
-  LlmGenerationPort as LLMGatewayPort,
-} from "../../../ports/llmPort.js";
+import type { RehResponse } from "../../../domain/schema.js";
+
+export interface ChatMessage {
+  role: "system" | "user" | "assistant";
+  content: string;
+}
+
+export interface LlmGenerationPort {
+  isConfigured(): boolean;
+  providerLabel(): string;
+  generate(params: {
+    userText: string;
+    ragContext: string;
+    prunedMessages: ChatMessage[];
+    consecutiveFallbacks: number;
+    lastTma: string | null;
+  }): Promise<RehResponse | null>;
+}
+
+export type LLMGatewayPort = LlmGenerationPort;

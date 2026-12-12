@@ -1,0 +1,1 @@
+export { JsonKnowledgeAdapter } from "./jsonKnowledgeAdapter.js";

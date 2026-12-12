@@ -3,7 +3,7 @@ import {
   jailbreakResponse,
   stressLandingHandoffResponse,
 } from "../../domain/safetyGuards.js";
-import { tryOperationalFact } from "../../domain/operationalFacts.js";
+import { tryOperationalFact } from "../services/operationalFacts.js";
 import type { IntentHandlerStrategy } from "./intentHandlerStrategy.js";
 import type { ProcessingContext } from "./processingContext.js";
 
